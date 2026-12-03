@@ -24,7 +24,7 @@ window.jcpArchiveToIdb=function(key,val){
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>COLOMBIAUTOS JP - V2026.11.08.162</title>
+<title>COLOMBIAUTOS JP - V2026.11.08.163</title>
 <style id="jcp-consolidated-styles-v2026-09-14-2">
 :root{--bg:#090909;--card:#141414;--card2:#1b1b1b;--gold:#d4af37;--text:#f5f5f5;--muted:#a8a8a8;--green:#39d98a;--red:#ff6868}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}input,textarea,select{text-transform:uppercase}
@@ -5918,9 +5918,9 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 </div>
 </section>
 </div>
-<script src="./jcp-accounting.js?v=2026.11.08.162"></script>
-<script src="./jcp-sync.js?v=2026.11.08.162"></script>
-<script src="./jcp-images.js?v=2026.11.08.162"></script>
+<script src="./jcp-accounting.js?v=2026.11.08.163"></script>
+<script src="./jcp-sync.js?v=2026.11.08.163"></script>
+<script src="./jcp-images.js?v=2026.11.08.163"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function ensureObligationPaymentFormVisible(){
@@ -13258,7 +13258,7 @@ function openAppInfo(){
     return;
   }
   const account=cloudUser?.email||'SIN SESIÓN';
-  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.162\nCuenta de nube: '+account);
+  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.163\nCuenta de nube: '+account);
 }
 function toggleVehicleModuleMenu(e){e.stopPropagation();document.getElementById('vehicleModuleMenu').classList.toggle('open')}function closeVehicleModuleMenu(){document.getElementById('vehicleModuleMenu').classList.remove('open')}function openSecurity(){document.getElementById('securityPanel').classList.add('open')}function closeSecurity(){document.getElementById('securityPanel').classList.remove('open')}document.addEventListener('click',function(e){const w=document.querySelector('.top-menu-wrap');if(w&&!w.contains(e.target))closeTopMenu();const vw=document.querySelector('.vehicle-module-menu-wrap');if(vw&&!vw.contains(e.target))closeVehicleModuleMenu()});const navItems=[
 ['dashboard','Inicio','home'],
@@ -17187,7 +17187,7 @@ window.jcpRecMatch=function(r,q,exact){
     const title=${JSON.stringify(String(shareTitle||safeFile))};
     const msg=document.getElementById('jcpSupportMsg');
     function setMsg(t){if(msg)msg.textContent=t||'';}
-    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.162',location.href).href)};
+    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.163',location.href).href)};
     const SNAP=${JSON.stringify(String(window.__jcpSnapFor||''))};
     let libP=null;
     function ensureLib(){
@@ -17593,7 +17593,7 @@ window.openRecordCopy=function(number){
 <script id="jcp-excel-export-script">
 (function(){
   'use strict';
-  const VERSION='2026.11.08.162',PREF='jcp_excel_export_preferences_v1';
+  const VERSION='2026.11.08.163',PREF='jcp_excel_export_preferences_v1';
   const val=(o,...keys)=>{for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';};
   const num=(o,...keys)=>Number(val(o,...keys))||0;
   const fmtDate=value=>{if(!value)return '';const text=String(value),plain=text.match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=plain?new Date(Number(plain[1]),Number(plain[2])-1,Number(plain[3])):new Date(value);return Number.isNaN(d.getTime())?text:d.toLocaleDateString('es-CO');};
@@ -21479,7 +21479,7 @@ function jcpParseLicencia(raw){
   function permVals(c){var v1=+c.val1||0,d=+c.diff||0,v2=c.dir==='receive'?v1-d:(c.dir==='pay'?v1+d:v1);return {v1:v1,v2:Math.max(0,v2),d:d,payer:c.dir==='receive'?'PERMUTANTE 2':(c.dir==='pay'?'PERMUTANTE 1':'')};}
   // Copia del contrato: al generarlo se toma una imagen de cada hoja (con las fotos) y se guarda como un solo documento.
   // Las fotos sueltas de cédulas y tarjeta NO se guardan.
-  var H2C=new URL('jcp-print.js?v=2026.11.08.162',location.href).href;
+  var H2C=new URL('jcp-print.js?v=2026.11.08.163',location.href).href;
   function ctToast(t,ok){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100005;max-width:92%;padding:12px 16px;border-radius:12px;font:900 13px Arial,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);background:'+(ok?'#1f7a45':'#9b1c1c')+';color:#fff';document.body.appendChild(d);setTimeout(function(){d.remove();},ok?3500:7000);}catch(e){}}
   var CT_STORING={};
   function ctStorePages(num,out){if(!out||!out.length)return false;if(CT_STORING[num])return true;CT_STORING[num]=true;setTimeout(function(){delete CT_STORING[num];},600000);var sz=out.reduce(function(a,x){return a+String(x).length;},0);jcpCtLog(num+': '+out.length+' HOJAS CAPTURADAS ('+Math.round(sz/1024)+' KB). GUARDANDO…');var tries=0;jcpPersistLater(function(){tries++;var ct=ctFindSaved(num);if(!ct){if(tries%5===1)jcpCtLog(num+': EL CONTRATO TODAVÍA NO ESTÁ GUARDADO, ESPERANDO…');return false;}delete CT_STORING[num];if(ct.pages&&ct.pages.length)return;ct.pages=out;ct.pagesAt=new Date().toISOString();setTimeout(function(){var c2=ctFindSaved(num);jcpCtLog(num+': '+((c2&&c2.pages&&c2.pages.length)?'✅ COPIA GUARDADA':'⚠️ NO QUEDÓ GUARDADA'));},50);},'LA COPIA DEL CONTRATO');return true;}
@@ -22235,7 +22235,7 @@ function jcpParseLicencia(raw){
     }
     if(window.__ctHtmlOnly){window.__ctHtmlOut=html;return;}
     var _cap=false;  // ya no se toma pantallazo: el contrato queda guardado como documento (datos + fotos)
-    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.162');}catch(_e){}}
+    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.163');}catch(_e){}}
     if(_cap){try{ctJobPut(c.numero,html);}catch(_e){}setTimeout(ctImportSnaps,25000);setTimeout(ctImportSnaps,45000);}
     if(typeof window.openSupportDocument==='function'){window.__jcpSnapFor=_cap?c.numero:'';if(_cap)jcpCtLog(c.numero+': VENTANA DEL CONTRATO ABIERTA, TOMANDO COPIA ALLÁ');try{window.openSupportDocument(html,'CONTRATO_'+(c.numero||V.placa||''),'Contrato '+(c.numero||''),w);}finally{window.__jcpSnapFor='';}return;}
     if(_cap)ctCapturePages(html,c.numero);
@@ -22248,7 +22248,7 @@ function jcpParseLicencia(raw){
 window.jcpCtLog=function(msg){try{var k='jcp_ctcap_log',a=JSON.parse(localStorage.getItem(k)||'[]');var t=new Date();a.unshift(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2)+' '+String(msg).slice(0,160));localStorage.setItem(k,JSON.stringify(a.slice(0,40)));}catch(e){}try{console.log('[contrato]',msg);}catch(e){}};
 window.jcpCtLogGet=function(n){try{return JSON.parse(localStorage.getItem('jcp_ctcap_log')||'[]').slice(0,n||8);}catch(e){return [];}};
 window.jcpPrintLib=function(){
-  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.162',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
+  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.163',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
   return window.__jcpPrintLibP;
 };
 window.jcpInjectPrintLib=function(win){
@@ -22484,7 +22484,7 @@ window.jcpPersistLater=function(fn,label,tries){
   if(window.jcpCloudBootstrapReady===true)start();else window.addEventListener('jcp-cloud-bootstrap-ready',start,{once:true});
 })();
 </script>
-<script src="./app-update.js?v=2026.11.08.162"></script>
+<script src="./app-update.js?v=2026.11.08.163"></script>
 <script>
 /* JCP: resaltar casillas obligatorias (rojo vacío / verde lleno) en Facturar venta y Permuta */
 (function(){
@@ -22557,6 +22557,65 @@ window.jcpPersistLater=function(fn,label,tries){
     w.querySelector('.ecm-list').innerHTML=categories.map(function(c){return '<label><input type="checkbox" value="'+esc(c)+'"'+(chosen.indexOf(c)>=0?' checked':'')+'/>'+esc(c)+'</label>';}).join('')||'<div style="color:#888;font-size:12px;padding:8px">NO HAY MOVIMIENTOS EN ESTAS FECHAS.</div>';
     var b=w.querySelector('.ecm-btn');b.textContent=(chosen.length===0?'TODAS LAS CATEGORÍAS':chosen.length===1?chosen[0]:chosen.length+' CATEGORÍAS')+' ▾';
   };
+})();
+</script>
+<script id="jcp-hw-back">
+/* Botón/gesto "atrás" del dispositivo (tablet, Android, gesto del iPhone): hace lo mismo que el botón atrás de la app */
+(function(){
+  'use strict';
+  if(!window.history||!history.pushState)return;
+  var busy=false;
+  function vis(el){if(!el||!el.isConnected)return false;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0;}
+  function topOverlay(){
+    var W=innerWidth,H=innerHeight,best=null,bz=-1;
+    [].forEach.call(document.body.querySelectorAll('body *'),function(el){
+      var cs=getComputedStyle(el);if(cs.position!=='fixed')return;
+      if(el.id==='nav'||el.closest('#nav,header'))return;
+      if(/gate|login|auth|lock|conflict|splash|loader|update|snapbar/i.test(el.id||'')||el.closest('#jcpCloudGate,#jcpConflictDialog'))return;
+      var z=parseInt(cs.zIndex,10);if(!(z>=50))return;
+      var r=el.getBoundingClientRect();if(r.width*r.height<W*H*0.45)return;
+      if(!vis(el))return;
+      if(z>=bz){bz=z;best=el;}
+    });
+    return best;
+  }
+  function closeBtn(root){
+    var bs=[].slice.call(root.querySelectorAll('button,[role="button"],.close,.x'));
+    var pick=function(test){for(var i=0;i<bs.length;i++){var b=bs[i];if(!vis(b)||b.disabled)continue;if(test(b))return b;}return null;};
+    var lab=function(b){return ((b.getAttribute('aria-label')||'')+' '+(b.title||'')).toUpperCase();};
+    var txt=function(b){return String(b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();};
+    return pick(function(b){return /VOLVER|CERRAR|ATR[AÁ]S/.test(lab(b));})
+      ||pick(function(b){var t=txt(b);return t==='✕'||t==='×'||t==='X'||t==='✖'||/^(←|‹|<)/.test(t)||/^(CERRAR|VOLVER|CANCELAR|ATR[AÁ]S)\b/.test(t)&&!/SESI[OÓ]N/.test(t);});
+  }
+  function currentView(){var v=document.querySelector('.view.active');return v?v.id:'dashboard';}
+  function doBack(){
+    var ov=topOverlay();
+    if(ov){var b=closeBtn(ov);if(b){b.click();return true;}}
+    if(currentView()!=='dashboard'){if(typeof jcpGoBack==='function'){jcpGoBack();return true;}}
+    return false;
+  }
+  function guard(){try{if(!(history.state&&history.state.jcpGuard))history.pushState({jcpGuard:1},'',location.href);}catch(e){}}
+  function wantGuard(){return currentView()!=='dashboard'||!!topOverlay();}
+  window.addEventListener('popstate',function(){
+    if(busy)return;busy=true;
+    try{var did=doBack();if(did||wantGuard())setTimeout(function(){if(wantGuard())guard();},0);}
+    catch(e){console.warn('Atrás del dispositivo',e);}
+    finally{setTimeout(function(){busy=false;},0);}
+  });
+  /* Cada vez que se entra a un módulo o se abre una ventana, deja lista la "trampa" del atrás */
+  function hook(){
+    var o=window.show;
+    if(typeof o==='function'&&!o.__hw){var w=function(){var r=o.apply(this,arguments);soon();return r;};w.__hw=true;window.show=w;try{show=w;}catch(e){}}
+  }
+  document.addEventListener('click',soon,true);
+  function sync(){if(busy)return;if(wantGuard()){guard();return;}
+    /* En el inicio sin ventanas abiertas: quita la trampa para que el siguiente atrás salga normal */
+    try{if(history.state&&history.state.jcpGuard){busy=true;history.back();setTimeout(function(){busy=false;},500);}}catch(e){busy=false;}}
+  var mt=null;function soon(){clearTimeout(mt);mt=setTimeout(sync,300);}
+  function init(){try{if(!(history.state&&history.state.jcpBase))history.replaceState({jcpBase:1},'',location.href);}catch(e){}hook();if(wantGuard())guard();
+    try{new MutationObserver(soon).observe(document.body,{childList:true,attributes:true,attributeFilter:['style','class'],subtree:false});}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  window.addEventListener('load',hook);
 })();
 </script>
 <!-- Integración comercial Colombia Autos: requiere usuario autenticado; no modifica las finanzas. -->
