@@ -24,7 +24,7 @@ window.jcpArchiveToIdb=function(key,val){
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>COLOMBIAUTOS JP - V2026.11.08.164</title>
+<title>COLOMBIAUTOS JP - V2026.11.08.166</title>
 <style id="jcp-consolidated-styles-v2026-09-14-2">
 :root{--bg:#090909;--card:#141414;--card2:#1b1b1b;--gold:#d4af37;--text:#f5f5f5;--muted:#a8a8a8;--green:#39d98a;--red:#ff6868}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}input,textarea,select{text-transform:uppercase}
@@ -4387,8 +4387,8 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 <label class="veh-f"><span>N.º motor *</span><input id="vmotor" placeholder="MOTOR"/></label>
 <label class="veh-f"><span>Cilindraje</span><input id="vcilindraje" placeholder="EJ: 1600" type="text"/></label>
 <label class="veh-f"><span>Matrícula de</span><input id="vmatricula" placeholder="EJ: BOGOTÁ" type="text"/></label>
-<label class="veh-f"><span>SOAT – vence *</span><input id="vsoatVence" type="month"/></label>
-<label class="veh-f"><span>Tecno – vence *</span><input id="vtecnoVence" type="month"/></label>
+<label class="veh-f"><span>SOAT – vence *</span><input id="vsoatVence" type="date"/></label>
+<label class="veh-f"><span>Tecno – vence *</span><input id="vtecnoVence" type="date"/></label>
 </div>
 <div id="vehScanPreview" class="veh-scan-preview" style="display:none"></div>
 <div class="cph-host" data-cph="veh"></div>
@@ -4486,10 +4486,10 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 </div>
 <div class="complete-info-grid">
 <label>SOAT – VENCE (MES Y AÑO)
-        <input autocomplete="off" id="completeSoat" type="month"/>
+        <input autocomplete="off" id="completeSoat" type="date"/>
 </label>
 <label>TECNO – VENCE (MES Y AÑO)
-        <input autocomplete="off" id="completeTecno" type="month"/>
+        <input autocomplete="off" id="completeTecno" type="date"/>
 </label>
 <label>IMPUESTOS
         <select id="completeTaxes" onchange="toggleDocumentPendingFields()">
@@ -4681,8 +4681,8 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 <label class="sale-field"><b>N.º motor *</b><input id="permutaInMotor" placeholder="MOTOR"/></label>
 <label class="sale-field"><b>Cilindraje *</b><input id="permutaInCilindraje" inputmode="decimal" placeholder="EJ. 1600"/></label>
 <label class="sale-field"><b>Matrícula de</b><input id="permutaInMatricula" placeholder="EJ. BOGOTÁ"/></label>
-<label class="sale-field"><b>SOAT – vence *</b><input id="permutaInSoat" type="month"/></label>
-<label class="sale-field"><b>Tecno – vence *</b><input id="permutaInTecno" type="month"/></label>
+<label class="sale-field"><b>SOAT – vence *</b><input id="permutaInSoat" type="date"/></label>
+<label class="sale-field"><b>Tecno – vence *</b><input id="permutaInTecno" type="date"/></label>
 <div class="sale-field full"><div id="permScanPreview" class="veh-scan-preview" style="display:none"></div><div class="cph-host" data-cph="perm"></div></div>
 <label class="sale-field full"><b>Fotos del vehículo (máximo 4)</b><input accept="image/*" class="permuta-photo-input" id="permutaInPhotos" multiple="" type="file"/></label>
 </div>
@@ -5920,9 +5920,9 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 </div>
 </section>
 </div>
-<script src="./jcp-accounting.js?v=2026.11.08.164"></script>
-<script src="./jcp-sync.js?v=2026.11.08.164"></script>
-<script src="./jcp-images.js?v=2026.11.08.164"></script>
+<script src="./jcp-accounting.js?v=2026.11.08.166"></script>
+<script src="./jcp-sync.js?v=2026.11.08.166"></script>
+<script src="./jcp-images.js?v=2026.11.08.166"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function ensureObligationPaymentFormVisible(){
@@ -8619,6 +8619,7 @@ function jcpVoidInfo(fileKey){
   if((m=k.match(/^CONTRATO_(.+)$/))){
     var num=m[1],hit=null;
     (data.sold||[]).forEach(function(v){if(v&&v.sale&&v.sale.contract&&String(v.sale.contract.numero||'').toUpperCase()===num&&(v.sale.voided||v.status==='venta_anulada'))hit={reason:v.sale.voidReason||'',at:v.sale.voidedAt||''};});
+    (data.permutas||[]).forEach(function(x){if(x&&x.contract&&String(x.contract.numero||'').toUpperCase()===num&&(x.voided||x.status==='anulada'))hit={reason:x.voidReason||'',at:x.voidedAt||''};});
     return hit;
   }
   var num2=k.replace(/_(INTERNO|CLIENTE)$/,'');
@@ -8874,8 +8875,8 @@ function purchaseSupportHtml(r){
   const photo=snap.photo||commercial.photo||veh.photo||'';
 
   const kilometraje=Number(snap.kilometraje||commercial.kilometraje||info.kilometraje||veh.kilometraje||0);
-  const soat=snap.soat||commercial.soat||info.soat||veh.soat||'';
-  const tecno=snap.tecnomecanica||commercial.tecnomecanica||info.tecnomecanica||veh.tecnomecanica||'';
+  const soat=jcpDateText(snap.soat||commercial.soat||info.soat||veh.soat||'');
+  const tecno=jcpDateText(snap.tecnomecanica||commercial.tecnomecanica||info.tecnomecanica||veh.tecnomecanica||'');
   const impuestos=snap.impuestos||commercial.impuestos||info.impuestos||veh.impuestos||'';
   const comparendos=snap.comparendos||commercial.comparendos||info.comparendos||veh.comparendos||'';
   const prendas=snap.prendas||commercial.prendas||info.prendas||veh.prendas||'';
@@ -9110,7 +9111,7 @@ function saleTraspasoRows(t,internal){
 function saleDocRows(c){
   const val=x=>String(x||'SIN REGISTRAR').trim().toUpperCase();
   return [
-    ['SOAT',val(c.soat)],['TECNOMECÁNICA',val(c.tecnomecanica)],
+    ['SOAT',val(jcpDateText(c.soat))],['TECNOMECÁNICA',val(jcpDateText(c.tecnomecanica))],
     ['IMPUESTOS',val(c.impuestos)],['COMPARENDOS',val(c.comparendos)],
     ['PRENDAS',val(c.prendas)],['EMBARGOS',val(c.embargos)],['REPORTES',val(c.reportes)]
   ];
@@ -9415,7 +9416,7 @@ function tradeSupportData(r){
 function tradeStyles(){return `*{box-sizing:border-box}html,body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif}body{min-width:1180px;padding:15px}.tp{width:1140px;min-height:1540px;margin:0 auto 18px;padding:18px;border:1px solid #a47b14;border-radius:14px;background:#050505;position:relative;break-after:page}.th{display:grid;grid-template-columns:390px 1fr;align-items:center;border-bottom:3px solid #d8aa32;padding-bottom:12px}.logo{width:330px;max-height:90px;object-fit:contain}.title{text-align:right}.title h1{font-size:38px;line-height:.95;margin:0}.title span,h3{color:#d8aa32}.num{display:inline-block;margin-top:9px;border:1px solid #9f7718;border-radius:8px;padding:7px 24px}.num small{display:block;color:#d8aa32;font-weight:900}.num b{font-size:22px}.date{margin:12px 0;border:1px solid #8b6918;border-radius:8px;padding:9px;color:#d8aa32;font-weight:900}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{border:1px solid #967116;border-radius:9px;padding:11px;background:#090909}.box h3{margin:0 0 8px;font-size:13px;border-bottom:1px solid #624b13;padding-bottom:7px}.photo{width:100%;height:300px;object-fit:cover;border-radius:6px;border:1px solid #765912}.empty{height:300px;display:flex;align-items:center;justify-content:center;color:#777}.row,.doc{display:grid;grid-template-columns:140px 1fr;gap:6px;padding:3px 0;font-size:12px}.row span{color:#ccc}.doc span{color:#76df31;font-weight:900}.line{display:flex;justify-content:space-between;gap:15px;padding:6px 0;border-bottom:1px solid #33290d;font-size:12px}.line b{text-align:right}.total{background:linear-gradient(90deg,#bd8b1c,#e0b643);color:#111;font-weight:1000;padding:8px}.green{color:#7bea2a!important}.table{width:100%;border-collapse:collapse;font-size:10px}.table th,.table td{border:1px solid #49370e;padding:7px}.table th{color:#d8aa32}.table td:last-child,.table th:last-child{text-align:right}.foot{position:absolute;bottom:12px;left:18px;right:18px;text-align:center;color:#888;font-size:9px;border-top:1px solid #44340f;padding-top:7px}.xt{font-size:11px;border:1px solid #49370e}.xr{display:grid;grid-template-columns:60px 1fr 170px;border-top:1px solid #49370e}.xr:first-child{border-top:0}.xr span{padding:6px 8px;border-left:1px solid #49370e;line-height:14px}.xr span:first-child{border-left:0}.xr span:last-child{text-align:right}.xh span{color:#8a6510!important;background:#f5ead0!important;font-weight:900;text-align:center!important}.xr.total span{font-weight:900}@media print{html,body{min-width:0!important;width:auto!important;padding:0!important}.tp{border:0;margin:0 auto;width:1140px!important;min-height:1497px;height:auto;zoom:.669;break-after:page;page-break-after:always}.tp:last-child{break-after:auto;page-break-after:auto}.photo,.empty{height:280px}.logo{max-height:72px}.th{padding-bottom:8px}.tp .box div[style*="min-height:65px"]{min-height:30px!important}.row,.doc{padding:1px 0;font-size:12px}.line{padding:4px 0}.box{padding:8px 10px}.date{margin:8px 0;padding:6px 9px}.table th,.table td{padding:4px 7px}.two{gap:10px}}html.jcp-pdf .tp{border:0!important;margin:0!important;width:1140px!important;height:auto!important;min-height:1475px!important}html.jcp-pdf .photo,html.jcp-pdf .empty{height:280px}html.jcp-pdf .logo{max-height:72px}html.jcp-pdf .th{padding-bottom:8px}html.jcp-pdf .tp .box div[style*="min-height:65px"]{min-height:30px!important}html.jcp-pdf .row,html.jcp-pdf .doc{padding:1px 0}html.jcp-pdf .line{padding:4px 0}html.jcp-pdf .box{padding:8px 10px}html.jcp-pdf .date{margin:8px 0;padding:6px 9px}html.jcp-pdf .table th,html.jcp-pdf .table td{padding:4px 7px}html.jcp-pdf .two{gap:10px}@page{size:letter portrait;margin:7mm}`;}
 function tradeVehicle(title,c){
  const rows=[['MARCA',c.marca],['REFERENCIA',c.referencia],['MODELO',c.modelo],['CILINDRAJE',c.cilindraje],['PLACA',c.placa],['MATRÍCULA DE',c.matricula],['KILOMETRAJE',Number(c.kilometraje||0)>0?Number(c.kilometraje).toLocaleString('es-CO')+' KM':'SIN REGISTRAR'],['COLOR',c.color],['CARROCERÍA',c.carroceria],['COMBUSTIBLE',c.combustible],['CAJA',c.caja]];
- const docs=[['SOAT',c.soat],['TECNOMECÁNICA',c.tecnomecanica],['IMPUESTOS',c.impuestos],['COMPARENDOS',c.comparendos],['PRENDAS',c.prendas],['EMBARGOS',c.embargos]];
+ const docs=[['SOAT',jcpDateText(c.soat)],['TECNOMECÁNICA',jcpDateText(c.tecnomecanica)],['IMPUESTOS',c.impuestos],['COMPARENDOS',c.comparendos],['PRENDAS',c.prendas],['EMBARGOS',c.embargos]];
  return `<div class="box"><h3>${title}</h3>${c.photo?`<img class="photo" src="${priceEsc(c.photo)}">`:`<div class="empty">SIN FOTO PRINCIPAL</div>`}${rows.map(x=>`<div class="row"><span>${x[0]}</span><b>${priceEsc(x[1]||'SIN REGISTRAR')}</b></div>`).join('')}<h3 style="margin-top:8px">📋 DOCUMENTACIÓN Y ESTADO</h3>${docs.map(x=>`<div class="doc"><span>✓ ${x[0]}</span><b>${priceEsc(x[1]||'SIN REGISTRAR')}</b></div>`).join('')}</div>`;
 }
 function tradeClientSupportHtml(r){
@@ -9487,6 +9488,7 @@ function voidInternalReceipt(number){
     else if(r.type==='vehicle_expense')voidVehicleExpenseReceipt(next,r,reason);
     else if(r.type==='operating_expense')voidOperatingExpenseReceipt(next,r,reason);
     else if(r.type==='collection')voidCollectionReceipt(next,r,reason);
+    else if(r.type==='trade')voidTradeReceipt(next,r,reason);
     else throw new Error('TIPO DE RECIBO NO SOPORTADO.');
     reverseTreasuryByReceipt(next,r.number,reason);
     r.status='ANULADO';r.voidReason=reason;r.voidDate=now.toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'});r.voidedAt=now.toISOString();
@@ -9528,6 +9530,56 @@ function voidSaleReceipt(state,r,reason){
   x.sale.voided=true;x.sale.voidReason=reason;x.sale.voidedAt=new Date().toISOString();x.status='venta_anulada';
   const restored=cloneAppData(x);delete restored.sale;restored.status='inventario';restored.active=true;restored.restoredFromVoidReceipt=r.number;
   state.veh.unshift(restored);
+}
+/* ---------- Permutas: anulación completa (dinero + inventario) ---------- */
+function jcpPlateKey(x){return String(x||'').trim().toUpperCase().replace(/\s+/g,'');}
+function jcpTradeInventoryRevert(state,p,receipt){
+  state.veh=Array.isArray(state.veh)?state.veh:[];state.sold=Array.isArray(state.sold)?state.sold:[];
+  const inId=String(p.incomingVehicleId||receipt?.snapshot?.inVehicleId||''),outId=String(p.outgoingVehicleId||receipt?.snapshot?.outVehicleId||'');
+  const inIdx=state.veh.findIndex(v=>String(v.id)===inId);
+  const inPl=(p.incomingVehicle&&p.incomingVehicle.pl)||'';
+  if(inIdx<0&&state.sold.some(v=>String(v.id)===inId))throw new Error('EL VEHÍCULO QUE ENTRÓ ('+inPl+') YA FUE VENDIDO. PRIMERO ANULA ESA VENTA.');
+  if(inIdx<0&&(state.permutas||[]).some(x=>x&&x!==p&&!x.voided&&String(x.outgoingVehicleId)===inId))throw new Error('EL VEHÍCULO QUE ENTRÓ ('+inPl+') YA SALIÓ EN OTRA PERMUTA. PRIMERO ANULA ESA PERMUTA.');
+  if(inIdx>=0&&typeof getVehicleExpenseMovements==='function'&&getVehicleExpenseMovements(inId,state).length)throw new Error('EL VEHÍCULO QUE ENTRÓ ('+inPl+') TIENE GASTOS REGISTRADOS. PRIMERO ANULA ESOS GASTOS EN REGISTROS.');
+  const outInVeh=state.veh.some(v=>String(v.id)===outId);
+  let restored=null;
+  if(!outInVeh){
+    const snap=(receipt&&receipt.snapshot&&receipt.snapshot.outVehicle)||{},ov=p.outgoingVehicle||{},oc=p.outgoingCard||{};
+    const plate=jcpPlateKey(ov.pl||oc.placa||snap.pl);
+    if(plate&&state.veh.some((v,i)=>i!==inIdx&&jcpPlateKey(v.pl)===plate))throw new Error('NO SE PUEDE DEVOLVER EL VEHÍCULO: YA EXISTE LA PLACA '+plate+' EN INVENTARIO.');
+    const pick=(...a)=>{for(const x of a){if(x!==undefined&&x!==null&&String(x).trim()!=='')return x;}return '';};
+    const soat=pick(oc.soat,snap.soat),tecno=pick(oc.tecno,snap.tecnomecanica);
+    restored=Object.assign({},snap,{
+      id:outId,marca:pick(ov.marca,oc.marca,snap.marca),m:pick(ov.marca,oc.marca,snap.marca),ref:pick(ov.ref,oc.linea,snap.ref),modelo:pick(ov.modelo,oc.modelo,snap.modelo),
+      cilindraje:pick(ov.cilindraje,snap.cilindraje),pl:pick(ov.pl,oc.placa,snap.pl),matricula:pick(ov.matricula,snap.matricula),
+      clase:pick(oc.clase,snap.clase),color:pick(oc.color,snap.color),servicio:pick(oc.servicio,snap.servicio),capacidad:pick(oc.capacidad,snap.capacidad),
+      chasis:pick(oc.chasis,snap.chasis),motor:pick(oc.motor,snap.motor),soatVence:soat,tecnoVence:tecno,soat:soat,tecnomecanica:tecno,
+      photo:pick(ov.photo,snap.photo),photos:Array.isArray(ov.photos)?ov.photos.slice():[],
+      c:Number(p.outgoingPurchasePrice!=null?p.outgoingPurchasePrice:(ov.c||0))||0,g:0,v:0,
+      status:'inventario',active:true,restoredFromVoidReceipt:p.receiptNumber||receipt?.number||'',restoredAt:new Date().toISOString(),
+      additionalInfo:{kilometraje:snap.kilometraje||'',impuestos:snap.impuestos||'',comparendos:snap.comparendos||'',prendas:snap.prendas||'',embargos:snap.embargos||'',reportes:snap.reportes||'',soat:soat,tecnomecanica:tecno,matricula:pick(ov.matricula,snap.matricula),cilindraje:pick(ov.cilindraje,snap.cilindraje)}
+    });
+    try{if(window.__jcpCardStash&&window.__jcpCardStash[outId])restored.cardPhotos=window.__jcpCardStash[outId];}catch(e){}
+  }
+  if(inIdx>=0)state.veh.splice(inIdx,1);
+  if(restored){state.veh.unshift(restored);try{syncVehicleExpenseTotal(restored,state);}catch(e){}}
+  p.inventoryReverted=true;p.inventoryRevertedAt=new Date().toISOString();
+  return {restored,removedIncoming:inIdx>=0};
+}
+function voidTradeReceipt(state,r,reason){
+  state.permutas=Array.isArray(state.permutas)?state.permutas:[];
+  const p=state.permutas.find(x=>x&&(String(x.id)===String(r.entityId||'')||String(x.receiptNumber||'')===String(r.number)));
+  if(!p)throw new Error('NO SE ENCONTRÓ LA PERMUTA RELACIONADA.');
+  if(p.voided||p.status==='anulada')throw new Error('LA PERMUTA YA ESTÁ ANULADA.');
+  if((p.collections||[]).some(c=>c&&!c.voided))throw new Error('ESTA PERMUTA TIENE COBROS REGISTRADOS. PRIMERO ANULA SUS RECIBOS DE COBRO (RCO) EN REGISTROS.');
+  jcpTradeInventoryRevert(state,p,r);
+  const pl=(p.outgoingVehicle&&p.outgoingVehicle.pl)||'';
+  (state.mov||[]).filter(m=>String(m.permutaId||'')===String(p.id)&&!m.isReversal).forEach(m=>markMovementVoided(m,r.number,reason));
+  const got=Number(p.received||0),diff=Number(p.difference||0);
+  if(p.differenceDirection==='receive'&&got>0)state.mov.unshift(reversalMovement(null,'gasto','reverso_permuta','REVERSIÓN '+r.number+' — DEVOLUCIÓN DIFERENCIA PERMUTA '+pl,got,{permutaId:p.id,receiptNumber:r.number,reversalOfReceipt:r.number,nonOperatingExpense:true}));
+  if(p.differenceDirection==='pay'&&diff>0)state.mov.unshift(reversalMovement(null,'ingreso','reverso_permuta','REVERSIÓN '+r.number+' — REINTEGRO DIFERENCIA PERMUTA '+pl,diff,{permutaId:p.id,receiptNumber:r.number,reversalOfReceipt:r.number}));
+  if(Number(p.pending||0)>0)state.mov.unshift(reversalMovement(null,'reverso','reverso_cuenta_por_cobrar','REVERSIÓN '+r.number+' — CANCELACIÓN SALDO PERMUTA '+pl,Number(p.pending),{permutaId:p.id,receiptNumber:r.number,reversalOfReceipt:r.number,nonCash:true}));
+  p.voided=true;p.status='anulada';p.voidReason=reason;p.voidedAt=new Date().toISOString();
 }
 function voidVehicleExpenseReceipt(state,r,reason){
   const vehicleId=String(r.vehicleId||'');
@@ -10648,8 +10700,8 @@ function vehicleFinancialSupportHtml(vehId){
   </div>
   <div class="vfs-section-title">Documentación y estado</div>
   <div class="vfs-docgrid">
-    ${docCell('SOAT',read('soat'),docTone(read('soat')))}
-    ${docCell('Tecnomecánica',read('tecnomecanica'),docTone(read('tecnomecanica')))}
+    ${docCell('SOAT',jcpDateText(read('soat')),docTone(read('soat')))}
+    ${docCell('Tecnomecánica',jcpDateText(read('tecnomecanica')),docTone(read('tecnomecanica')))}
     ${docCell('Impuestos',read('impuestos'),taxTone,taxExtra)}
     ${docCell('Comparendos',read('comparendos','SIN REGISTRAR'),yesNoTone(read('comparendos','SIN REGISTRAR')),compExtra)}
     ${docCell('Prendas',read('prendas','SIN REGISTRAR'),yesNoTone(read('prendas','SIN REGISTRAR')))}
@@ -10677,9 +10729,28 @@ function printVehicleFinancialSupport(id){
 }
 
 let completingVehicleId=null;
+var JCP_MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+/* Fechas de SOAT / tecno: '2027-10-15' -> '15 DE OCTUBRE DE 2027' · '2027-10' (antiguas) -> 'OCTUBRE 2027' */
+function jcpDateText(v){
+  var t=String(v==null?'':v).trim(),m;
+  if((m=t.match(/^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/))&&+m[2]>=1&&+m[2]<=12)return (+m[3])+' DE '+JCP_MESES[+m[2]-1]+' DE '+m[1];
+  if((m=t.match(/^(\d{4})-(\d{2})$/))&&+m[2]>=1&&+m[2]<=12)return JCP_MESES[+m[2]-1]+' '+m[1];
+  return t;
+}
+window.jcpDateText=jcpDateText;
+function jcpToDateValue(v){var t=String(v||'').trim();var m=t.match(/^(\d{4}-\d{2}-\d{2})/);if(m)return m[1];m=t.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);if(m)return m[3]+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0');return '';}
 function jcpDocMonth(v){
+  const raw=String(v||'').trim(),dm=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(dm){
+    const due=new Date(+dm[1],+dm[2]-1,+dm[3]),t=new Date();t.setHours(0,0,0,0);
+    const days=Math.round((due-t)/86400000),text=jcpDateText(raw);
+    if(days<0)return {text,tone:'bad',extra:'VENCIDO'};
+    if(days===0)return {text,tone:'warn',extra:'VENCE HOY'};
+    if(days<=30)return {text,tone:'warn',extra:'VENCE EN '+days+' DÍA'+(days===1?'':'S')};
+    return {text,tone:'ok',extra:'VIGENTE'};
+  }
   const m=jcpToMonthValue(v);if(!m)return null;
-  const M=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  const M=JCP_MESES;
   const y=+m.slice(0,4),mo=+m.slice(5,7),now=new Date(),cur=now.getFullYear()*12+now.getMonth(),due=y*12+(mo-1);
   const text=M[mo-1]+' '+y;
   if(due<cur)return {text,tone:'bad',extra:'VENCIDO'};
@@ -10755,8 +10826,8 @@ function selectVehicleCompleteInfo(id){
   const noPhoto='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250"><rect width="100%" height="100%" fill="#111"/></svg>');
   const card=document.getElementById('completeInfoVehicleCard');
   if(card)card.innerHTML=`<div class="complete-vehicle-card"><img src="${jcpSafeImageSrc(v.photo,noPhoto)}"><div><b>${clientEsc(v.marca||v.m||'')} ${clientEsc(v.ref||'')}</b><div class="label">${clientEsc(v.pl||'SIN PLACA')} · ${clientEsc(v.modelo||'')}</div></div></div>`;
-  document.getElementById('completeSoat').value=jcpToMonthValue(v.soatVence||info.soat||v.soat||'');
-  document.getElementById('completeTecno').value=jcpToMonthValue(v.tecnoVence||info.tecnomecanica||v.tecnomecanica||'');
+  document.getElementById('completeSoat').value=jcpToDateValue(v.soatVence||info.soat||v.soat||'');
+  document.getElementById('completeTecno').value=jcpToDateValue(v.tecnoVence||info.tecnomecanica||v.tecnomecanica||'');
   try{ciResetScan();}catch(_e){}
   const civ={ci_marca:v.marca||v.m,ci_clase:v.clase,ci_linea:v.ref,ci_modelo:v.modelo,ci_placa:v.pl,ci_color:v.color,ci_servicio:v.servicio,ci_capacidad:v.capacidad,ci_chasis:v.chasis,ci_motor:v.motor};
   Object.keys(civ).forEach(k=>{const e=document.getElementById(k);if(e){e.value=String(civ[k]||'').toUpperCase();delete e.dataset.confirmed;}});
@@ -11132,8 +11203,8 @@ async function exportVehicleImage(type){
 
   // DOCUMENTACIÓN
   const docs=[
-    ['SOAT',read('soat')],
-    ['TECNOMECÁNICA',read('tecnomecanica')],
+    ['SOAT',jcpDateText(read('soat'))],
+    ['TECNOMECÁNICA',jcpDateText(read('tecnomecanica'))],
     [
       'IMPUESTOS',
       docDisplay(
@@ -11580,8 +11651,8 @@ function supportPaymentLabel(method){
 function supportVehicleExtraRows(x){
   const defs=[
     ['Kilometraje',x.km||x.kilometraje],['Motor',x.motor],['Combustible',x.combustible||x.alimentacion],
-    ['Caja',x.caja],['Dirección',x.direccionVeh||x.tipoDireccion],['Color',x.color],['SOAT',x.soat],
-    ['Tecnomecánica',x.tecnomecanica||x.tecno],['Matrícula de',x.matricula||x.matriculaDe],['Propietarios',x.duenos||x.propietarios]
+    ['Caja',x.caja],['Dirección',x.direccionVeh||x.tipoDireccion],['Color',x.color],['SOAT',x.soat&&jcpDateText(x.soat)],
+    ['Tecnomecánica',(x.tecnomecanica||x.tecno)&&jcpDateText(x.tecnomecanica||x.tecno)],['Matrícula de',x.matricula||x.matriculaDe],['Propietarios',x.duenos||x.propietarios]
   ];
   return defs.filter(([,v])=>v!==undefined&&v!==null&&String(v).trim()!=='');
 }
@@ -11769,7 +11840,7 @@ async function generateInventoryReportPDF(){
         infMsg('Procesando vehículo '+(pageStart+i+1)+' de '+vehicles.length+'…');await new Promise(r=>setTimeout(r,0));
         const v=pageVehicles[i],col=i%cols,row=Math.floor(i/cols),x=margin+col*(cardW+gap),y=gridTop+row*(cardH+gap),compra=Number(v.c)||0,gastos=(typeof getVehicleExpenseTotal==='function'?getVehicleExpenseTotal(v.id,data):Number(v.g)||0),total=compra+gastos;
         const foto=v.photo||v.foto||v.imagen||v.image||'',placa=v.pl||v.placa||'',ref=v.ref||v.referencia||'',marca=v.marca||v.m||'',modelo=v.modelo||'',info=v.additionalInfo||{};
-        const soat=docValue(v,'soat'),tecno=docValue(v,'tecnomecanica'),impuestos=docValue(v,'impuestos'),comparendos=docValue(v,'comparendos'),prendas=docValue(v,'prendas'),embargos=docValue(v,'embargos'),matricula=docValue(v,'matricula');
+        const soat=jcpDateText(docValue(v,'soat')),tecno=jcpDateText(docValue(v,'tecnomecanica')),impuestos=docValue(v,'impuestos'),comparendos=docValue(v,'comparendos'),prendas=docValue(v,'prendas'),embargos=docValue(v,'embargos'),matricula=docValue(v,'matricula');
         const km=Number(info.kilometraje??v.kilometraje??v.km??0),taxPending=Number(info.valorPendienteImpuestos??v.valorPendienteImpuestos??0),compPending=Number(info.valorPendienteComparendos??v.valorPendienteComparendos??0),im=await loadImage(foto);
         ctx.strokeStyle='#d4af37';ctx.lineWidth=1.5;ctx.strokeRect(x,y,cardW,cardH);
         const photoH=165;ctx.fillStyle='#151515';ctx.fillRect(x+1,y+1,cardW-2,photoH);
@@ -13260,7 +13331,7 @@ function openAppInfo(){
     return;
   }
   const account=cloudUser?.email||'SIN SESIÓN';
-  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.164\nCuenta de nube: '+account);
+  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.166\nCuenta de nube: '+account);
 }
 function toggleVehicleModuleMenu(e){e.stopPropagation();document.getElementById('vehicleModuleMenu').classList.toggle('open')}function closeVehicleModuleMenu(){document.getElementById('vehicleModuleMenu').classList.remove('open')}function openSecurity(){document.getElementById('securityPanel').classList.add('open')}function closeSecurity(){document.getElementById('securityPanel').classList.remove('open')}document.addEventListener('click',function(e){const w=document.querySelector('.top-menu-wrap');if(w&&!w.contains(e.target))closeTopMenu();const vw=document.querySelector('.vehicle-module-menu-wrap');if(vw&&!vw.contains(e.target))closeVehicleModuleMenu()});const navItems=[
 ['dashboard','Inicio','home'],
@@ -16527,7 +16598,7 @@ function accountingDocumentTypeLabel(type){
 function accountingDocumentReceiptType(type){
   // Tipos que ya cuentan con reversión completa de tesorería + soporte marcado
   // ANULADO mediante voidInternalReceipt(). El resto usa la anulación simple.
-  return ({compra:'purchase',venta:'sale',gasto_vehiculo:'vehicle_expense',gasto_operativo:'operating_expense'})[type]||null;
+  return ({compra:'purchase',venta:'sale',permuta:'trade',gasto_vehiculo:'vehicle_expense',gasto_operativo:'operating_expense'})[type]||null;
 }
 
 function renderAccountingDocumentDetail(record,type){
@@ -16890,6 +16961,47 @@ function voidAccountingDocument(){
 })();
 </script>
 
+<script id="jcp-trade-void-inventory-repair-v1">
+(function(){
+  /* Permutas anuladas antes de v166: el dinero se devolvió, pero el carro que salió no volvió al inventario
+     y el que entró se quedó. Esta rutina lo detecta y, con tu confirmación, hace el cambio de inventario
+     (no toca dinero: eso ya se había reversado). */
+  function run(){
+    try{
+      if(typeof data==='undefined'||!data||!Array.isArray(data.permutas))return;
+      const recs=Array.isArray(data.receipts)?data.receipts:[];
+      const pend=data.permutas.filter(p=>{
+        if(!p||p.inventoryReverted)return false;
+        const r=recs.find(x=>x&&x.type==='trade'&&(String(x.entityId)===String(p.id)||String(x.number)===String(p.receiptNumber||'')));
+        const voided=p.voided||p.status==='anulada'||String(r&&r.status||'').toUpperCase()==='ANULADO';
+        if(!voided)return false;
+        const outHere=(data.veh||[]).some(v=>String(v.id)===String(p.outgoingVehicleId))||(data.sold||[]).some(v=>String(v.id)===String(p.outgoingVehicleId));
+        const inHere=(data.veh||[]).some(v=>String(v.id)===String(p.incomingVehicleId));
+        return !outHere||inHere;
+      });
+      if(!pend.length)return;
+      pend.forEach(p=>{
+        const r=recs.find(x=>x&&x.type==='trade'&&(String(x.entityId)===String(p.id)||String(x.number)===String(p.receiptNumber||'')));
+        const outPl=(p.outgoingVehicle&&p.outgoingVehicle.pl)||'',inPl=(p.incomingVehicle&&p.incomingVehicle.pl)||'';
+        const num=p.receiptNumber||(r&&r.number)||'';
+        if(!confirm('LA PERMUTA '+num+' ESTÁ ANULADA, PERO EL INVENTARIO NO SE CORRIGIÓ.\n\n¿DEVOLVER '+outPl+' AL INVENTARIO Y SACAR '+inPl+'?\n\n(EL DINERO YA SE HABÍA DEVUELTO; ESTO NO LO VUELVE A MOVER.)'))return;
+        const before=cloneAppData(data),next=cloneAppData(data);
+        try{
+          const pn=next.permutas.find(x=>String(x.id)===String(p.id));const rn=(next.receipts||[]).find(x=>r&&String(x.number)===String(r.number));
+          jcpTradeInventoryRevert(next,pn,rn);
+          pn.voided=true;pn.status='anulada';pn.voidedAt=pn.voidedAt||new Date().toISOString();
+          if(rn&&String(rn.status||'').toUpperCase()!=='ANULADO'){rn.status='ANULADO';rn.voidReason=rn.voidReason||pn.voidReason||'PERMUTA ANULADA';rn.voidedAt=rn.voidedAt||pn.voidedAt;rn.voidDate=rn.voidDate||new Date().toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'});}
+          data=next;save();
+          try{renderInventory();}catch(e){}try{populateVehicleSelect();renderPermutaHistory();}catch(e){}try{renderInternalReceipts();}catch(e){}try{syncFinancialUiV76();}catch(e){}
+          alert('✅ LISTO: '+outPl+' VOLVIÓ AL INVENTARIO Y '+inPl+' SALIÓ.');
+        }catch(e){data=before;console.error(e);alert('NO SE PUDO CORREGIR LA PERMUTA '+num+'.\n\n'+(e&&e.message||e));}
+      });
+    }catch(err){console.warn('Reparación de permutas anuladas:',err);}
+  }
+  function go(){setTimeout(run,1500);}
+  if(window.jcpCloudBootstrapReady===true)go();else window.addEventListener('jcp-cloud-bootstrap-ready',go,{once:true});
+})();
+</script>
 <script id="jcp-treasury-orphan-void-repair-v1">
 (function(){
   // CORRECCIÓN DE UNA SOLA VEZ: antes de esta versión, anular un documento
@@ -17189,7 +17301,7 @@ window.jcpRecMatch=function(r,q,exact){
     const title=${JSON.stringify(String(shareTitle||safeFile))};
     const msg=document.getElementById('jcpSupportMsg');
     function setMsg(t){if(msg)msg.textContent=t||'';}
-    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.164',location.href).href)};
+    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.166',location.href).href)};
     const SNAP=${JSON.stringify(String(window.__jcpSnapFor||''))};
     let libP=null;
     function ensureLib(){
@@ -17595,7 +17707,7 @@ window.openRecordCopy=function(number){
 <script id="jcp-excel-export-script">
 (function(){
   'use strict';
-  const VERSION='2026.11.08.164',PREF='jcp_excel_export_preferences_v1';
+  const VERSION='2026.11.08.166',PREF='jcp_excel_export_preferences_v1';
   const val=(o,...keys)=>{for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';};
   const num=(o,...keys)=>Number(val(o,...keys))||0;
   const fmtDate=value=>{if(!value)return '';const text=String(value),plain=text.match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=plain?new Date(Number(plain[1]),Number(plain[2])-1,Number(plain[3])):new Date(value);return Number.isNaN(d.getTime())?text:d.toLocaleDateString('es-CO');};
@@ -18495,8 +18607,8 @@ window.openRecordCopy=function(number){
     d.modelo=up(v.modelo);
     d.motor=up(g('cilindraje')||v.cilindraje);
     var km=Number(g('kilometraje')||v.km||0);d.kilometraje=km?nfmt(km):'';
-    d.soat=up(g('soat'));
-    d.tecnomecanica=up(g('tecnomecanica'));
+    d.soat=up(window.jcpDateText?jcpDateText(g('soat')):g('soat'));
+    d.tecnomecanica=up(window.jcpDateText?jcpDateText(g('tecnomecanica')):g('tecnomecanica'));
     d.comparendos=yn('comparendos','valorPendienteComparendos');
     d.prendas=yn('prendas');
     d.embargos=yn('embargos');
@@ -21508,7 +21620,7 @@ function jcpParseLicencia(raw){
   function permVals(c){var v1=+c.val1||0,d=+c.diff||0,v2=c.dir==='receive'?v1-d:(c.dir==='pay'?v1+d:v1);return {v1:v1,v2:Math.max(0,v2),d:d,payer:c.dir==='receive'?'PERMUTANTE 2':(c.dir==='pay'?'PERMUTANTE 1':'')};}
   // Copia del contrato: al generarlo se toma una imagen de cada hoja (con las fotos) y se guarda como un solo documento.
   // Las fotos sueltas de cédulas y tarjeta NO se guardan.
-  var H2C=new URL('jcp-print.js?v=2026.11.08.164',location.href).href;
+  var H2C=new URL('jcp-print.js?v=2026.11.08.166',location.href).href;
   function ctToast(t,ok){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100005;max-width:92%;padding:12px 16px;border-radius:12px;font:900 13px Arial,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);background:'+(ok?'#1f7a45':'#9b1c1c')+';color:#fff';document.body.appendChild(d);setTimeout(function(){d.remove();},ok?3500:7000);}catch(e){}}
   var CT_STORING={};
   function ctStorePages(num,out){if(!out||!out.length)return false;if(CT_STORING[num])return true;CT_STORING[num]=true;setTimeout(function(){delete CT_STORING[num];},600000);var sz=out.reduce(function(a,x){return a+String(x).length;},0);jcpCtLog(num+': '+out.length+' HOJAS CAPTURADAS ('+Math.round(sz/1024)+' KB). GUARDANDO…');var tries=0;jcpPersistLater(function(){tries++;var ct=ctFindSaved(num);if(!ct){if(tries%5===1)jcpCtLog(num+': EL CONTRATO TODAVÍA NO ESTÁ GUARDADO, ESPERANDO…');return false;}delete CT_STORING[num];if(ct.pages&&ct.pages.length)return;ct.pages=out;ct.pagesAt=new Date().toISOString();setTimeout(function(){var c2=ctFindSaved(num);jcpCtLog(num+': '+((c2&&c2.pages&&c2.pages.length)?'✅ COPIA GUARDADA':'⚠️ NO QUEDÓ GUARDADA'));},50);},'LA COPIA DEL CONTRATO');return true;}
@@ -21765,7 +21877,7 @@ function jcpParseLicencia(raw){
     if(!(+c.val1>0))L.push('VALOR VEHÍCULO 1');if(+c.diff>0&&!String(c.pago||'').trim())L.push('FORMA DE PAGO DE LA DIFERENCIA');return L;}
   function vehRo(pre,v){return ro('Marca','ct'+pre+'marca',v.marca)+ro('Servicio','ct'+pre+'servicio',v.servicio)+ro('Clase','ct'+pre+'clase',v.clase)+ro('Capacidad','ct'+pre+'capacidad',v.capacidad)
     +ro('Línea','ct'+pre+'linea',v.linea)+ro('N.º chasis','ct'+pre+'chasis',v.chasis)+ro('Modelo','ct'+pre+'modelo',v.modelo)+ro('N.º motor','ct'+pre+'motor',v.motor)
-    +ro('Placa','ct'+pre+'placa',v.placa)+ro('SOAT – vence','ct'+pre+'soat',toMonth(v.soat),'month',dshow(v.soat))+ro('Color','ct'+pre+'color',v.color)+ro('Tecno – vence','ct'+pre+'tecno',toMonth(v.tecno),'month',dshow(v.tecno));}
+    +ro('Placa','ct'+pre+'placa',v.placa)+ro('SOAT – vence','ct'+pre+'soat',toMonth(v.soat),'date',dshow(v.soat))+ro('Color','ct'+pre+'color',v.color)+ro('Tecno – vence','ct'+pre+'tecno',toMonth(v.tecno),'date',dshow(v.tecno));}
   function renderPermuta(){
     var h=el('ctContent'),c=cur,sl=sellers(),pv=permVals(c);
     h.innerHTML=ctStyle()
@@ -22128,7 +22240,7 @@ function jcpParseLicencia(raw){
     setTimeout(function(){alert('✅ '+res.number+' REGISTRADO Y CONTRATO '+(c.numero||'')+' GENERADO.');},300);};
   (function(){var st=document.createElement('style');st.textContent='.ict-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ict-chips button{min-height:30px!important;width:auto!important;padding:3px 11px!important;border-radius:999px!important;border:1px solid #6b5a2a!important;background:#17130b!important;color:#d4af37!important;font-size:11.5px!important;font-weight:800!important}.ict-not{color:#ff8a80;font-size:12px;font-weight:800;border:1px dashed #7a3a32;border-radius:10px;padding:8px 10px;background:#1a0f0f}.ict-miss{color:#f0c35a;font-size:12px;font-weight:800;border:1px solid #6b5a2a;border-radius:10px;padding:8px 10px;background:#17130b}.ict-miss button{margin-left:6px;min-height:28px;padding:2px 10px;border-radius:999px;border:1px solid #d4af37;background:transparent;color:#d4af37;font-weight:900;font-size:11px}.full-row{margin-bottom:8px}.ict-ph small i{font-style:normal;color:#57d68d;font-size:9px}.sale-ct-btn{width:100%;min-height:48px;margin-bottom:8px;border-radius:12px;border:1.5px solid #d4af37!important;background:transparent!important;color:#d4af37!important;font-weight:900;letter-spacing:.4px}';document.head.appendChild(st);})();
   window.ctBackToSale=function(){try{var pv=el('permScanPreview');if(pv&&pv.dataset.wasOpen&&pv.innerHTML){pv.style.display='';delete pv.dataset.wasOpen;document.body.classList.add('veh-dock-open');}}catch(_e){}try{if(typeof jcpGoBack==='function'){jcpGoBack();}else{show('ventas');}}catch(e){show('ventas');}setTimeout(function(){var f=document.getElementById('saleForm');if(f&&f.style.display!=='none')f.scrollIntoView({behavior:'auto',block:'start'});},60);};
-  function toMonth(v){v=String(v||'');return /^\d{4}-\d{2}/.test(v)?v.slice(0,7):v;}
+  function toMonth(v){v=String(v||'');return /^\d{4}-\d{2}-\d{2}/.test(v)?v.slice(0,10):v;}
   function f(lbl,id,val,type,extra){return '<label class="ct-f"><span>'+lbl+'</span><input id="'+id+'" '+(type?'type="'+type+'" ':'')+'value="'+esc(val==null?'':val)+'" '+(extra||'')+'/></label>';}
   function chips(target,list){return '<div class="ct-chips">'+list.map(function(c){return '<button type="button" onclick="ctChip(\''+target+'\',\''+String(c[1]).replace(/'/g,"\\'")+'\')">'+c[0]+'</button>';}).join('')+'</div>';}
   window.ctChip=function(id,v){var e=el(id);if(!e)return;e.value=v;try{e.dispatchEvent(new Event('input',{bubbles:true}));}catch(_e){}};
@@ -22153,7 +22265,7 @@ function jcpParseLicencia(raw){
       +'<div class="ct-card"><div class="ct-t">VEHÍCULO (PRIMERA) <small class="ct-lock">🔒 VIENE DEL INVENTARIO</small></div><div class="ct-g">'
         +ro('Marca','ctVmarca',c.veh.marca)+ro('Servicio','ctVservicio',c.veh.servicio)+ro('Clase','ctVclase',c.veh.clase)+ro('Capacidad','ctVcapacidad',c.veh.capacidad)
         +ro('Línea','ctVlinea',c.veh.linea)+ro('N.º chasis','ctVchasis',c.veh.chasis)+ro('Modelo','ctVmodelo',c.veh.modelo)+ro('N.º motor','ctVmotor',c.veh.motor)
-        +ro('Placa','ctVplaca',c.veh.placa)+ro('SOAT – vence','ctVsoat',toMonth(c.veh.soat),'month',dshow(c.veh.soat))+ro('Color','ctVcolor',c.veh.color)+ro('Tecno – vence','ctVtecno',toMonth(c.veh.tecno),'month',dshow(c.veh.tecno))+'</div></div>'
+        +ro('Placa','ctVplaca',c.veh.placa)+ro('SOAT – vence','ctVsoat',toMonth(c.veh.soat),'date',dshow(c.veh.soat))+ro('Color','ctVcolor',c.veh.color)+ro('Tecno – vence','ctVtecno',toMonth(c.veh.tecno),'date',dshow(c.veh.tecno))+'</div></div>'
       +'<div class="ct-card"><div class="ct-t">PRECIO Y FORMA DE PAGO (SEGUNDA) <small class="ct-lock">🔒 PRECIO DE LA '+(CK?'COMPRA':'VENTA')+'</small></div><div style="font-size:18px;font-weight:900;color:#fff">'+fm(price)+'</div><div style="font-size:11px;color:#aaa;margin:2px 0 8px">'+esc(pesosLetras(price))+'</div>'+'<label class="ct-f"><span>Forma de pago ✏️</span><textarea id="ctPago" rows="2">'+esc(c.pago)+'</textarea></label>'+chips('ctPago',[['Efectivo','EN EFECTIVO'],['Transferencia','POR TRANSFERENCIA BANCARIA']])+'<div class="ct-chips" style="margin-top:0"><button type="button" onclick="var t=document.getElementById(\'ctPago\');t.value=\'\';t.focus();">✕ BORRAR Y ESCRIBIR OTRO</button></div>'+'</div>'
       +'<div class="ct-card"><div class="ct-t">CLÁUSULAS ✏️ (ESTO SÍ SE PUEDE AJUSTAR)</div>'+(c.noT?'<div class="ct-not">🚫 CARRO SIN TRASPASO: SE TACHAN TRASPASO, VALOR DEL TRÁMITE E IMPUESTOS.</div>':'')+'<div class="ct-g">'
         +'<div class="ct-full">'+f('Tercera: entrega libre de gravamen hasta el día','ctEntrega',c.entrega,'date')+'</div>'
@@ -22181,7 +22293,7 @@ function jcpParseLicencia(raw){
     c.pago=up(g('ctPago')).trim();c.entrega=g('ctEntrega');
     if(!c.noT){c.traspaso=g('ctTraspaso').replace(/\D/g,'');c.gastos=up(g('ctGastos'));c.impAnio=g('ctImpAnio').replace(/\D/g,'');c.impQuien=up(g('ctImpQuien'));}
     c.penal=parseFormattedMoney(g('ctPenal'));c.adicionales=up(g('ctAdic'));}
-  function dshow(v){v=String(v||'');if(/^\d{4}-\d{2}-\d{2}$/.test(v))v=v.slice(0,7);if(/^\d{4}-\d{2}$/.test(v)){var mm=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];return mm[+v.slice(5,7)-1]+' '+v.slice(0,4);}return v;}
+  function dshow(v){return window.jcpDateText?window.jcpDateText(v):String(v||'');}
   window.ctPrint=function(){
     collect();var c=cur,sel=sellers().find(function(s){return s.id===c.sellerId;});
     var CK=c.kind==='compra',PK=c.kind==='permuta',THEY=CK?'VENDEDOR':(PK?'PERMUTANTE 2':'COMPRADOR');
@@ -22264,7 +22376,7 @@ function jcpParseLicencia(raw){
     }
     if(window.__ctHtmlOnly){window.__ctHtmlOut=html;return;}
     var _cap=false;  // ya no se toma pantallazo: el contrato queda guardado como documento (datos + fotos)
-    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.164');}catch(_e){}}
+    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.166');}catch(_e){}}
     if(_cap){try{ctJobPut(c.numero,html);}catch(_e){}setTimeout(ctImportSnaps,25000);setTimeout(ctImportSnaps,45000);}
     if(typeof window.openSupportDocument==='function'){window.__jcpSnapFor=_cap?c.numero:'';if(_cap)jcpCtLog(c.numero+': VENTANA DEL CONTRATO ABIERTA, TOMANDO COPIA ALLÁ');try{window.openSupportDocument(html,'CONTRATO_'+(c.numero||V.placa||''),'Contrato '+(c.numero||''),w);}finally{window.__jcpSnapFor='';}return;}
     if(_cap)ctCapturePages(html,c.numero);
@@ -22277,7 +22389,7 @@ function jcpParseLicencia(raw){
 window.jcpCtLog=function(msg){try{var k='jcp_ctcap_log',a=JSON.parse(localStorage.getItem(k)||'[]');var t=new Date();a.unshift(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2)+' '+String(msg).slice(0,160));localStorage.setItem(k,JSON.stringify(a.slice(0,40)));}catch(e){}try{console.log('[contrato]',msg);}catch(e){}};
 window.jcpCtLogGet=function(n){try{return JSON.parse(localStorage.getItem('jcp_ctcap_log')||'[]').slice(0,n||8);}catch(e){return [];}};
 window.jcpPrintLib=function(){
-  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.164',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
+  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.166',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
   return window.__jcpPrintLibP;
 };
 window.jcpInjectPrintLib=function(win){
@@ -22513,7 +22625,7 @@ window.jcpPersistLater=function(fn,label,tries){
   if(window.jcpCloudBootstrapReady===true)start();else window.addEventListener('jcp-cloud-bootstrap-ready',start,{once:true});
 })();
 </script>
-<script src="./app-update.js?v=2026.11.08.164"></script>
+<script src="./app-update.js?v=2026.11.08.166"></script>
 <script>
 /* JCP: resaltar casillas obligatorias (rojo vacío / verde lleno) en Facturar venta y Permuta */
 (function(){
