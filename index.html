@@ -24,7 +24,7 @@ window.jcpArchiveToIdb=function(key,val){
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>COLOMBIAUTOS JP - V2026.11.08.167</title>
+<title>COLOMBIAUTOS JP - V2026.11.08.169</title>
 <style id="jcp-consolidated-styles-v2026-09-14-2">
 :root{--bg:#090909;--card:#141414;--card2:#1b1b1b;--gold:#d4af37;--text:#f5f5f5;--muted:#a8a8a8;--green:#39d98a;--red:#ff6868}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}input,textarea,select{text-transform:uppercase}
@@ -4829,6 +4829,7 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 </div>
 </form>
 <div class="db-tabs" id="dbTabs"></div>
+<div class="db-search"><span>🔎</span><input autocomplete="off" id="dbSearch" oninput="renderClientes()" placeholder="BUSCAR POR NOMBRE, CÉDULA, TELÉFONO O DIRECCIÓN" type="text"/><button aria-label="Limpiar búsqueda" onclick="var i=document.getElementById('dbSearch');i.value='';renderClientes();i.focus()" type="button">✕</button></div>
 <div id="clientesList"></div>
 <div class="database-actions-overlay" id="databaseActionsOverlay" onclick="databaseOverlayBackdrop(event)">
 <div aria-label="Opciones de Base de datos" aria-modal="true" class="database-actions-sheet" role="dialog">
@@ -5759,6 +5760,7 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 <div class="ext-pro-card red" style="grid-column:auto!important;grid-row:1!important;min-width:0!important;width:100%!important;"><span>↓ SALIDAS</span><b id="extCashOut" style="display:block!important;width:145%!important;max-width:none!important;margin:8px 0 7px 0!important;font-size:15px!important;font-weight:900!important;line-height:1!important;letter-spacing:-0.25px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;transform:scaleX(.68)!important;transform-origin:left center!important;">$0</b><small id="extOutCount">0 movimientos</small></div>
 <div class="ext-pro-card blue" style="grid-column:auto!important;grid-row:1!important;min-width:0!important;width:100%!important;"><span>📊 BALANCE DEL FILTRO</span><b id="extCashFlow" style="display:block!important;width:145%!important;max-width:none!important;margin:8px 0 7px 0!important;font-size:15px!important;font-weight:900!important;line-height:1!important;letter-spacing:-0.25px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;transform:scaleX(.68)!important;transform-origin:left center!important;">$0</b><small>Entradas − salidas</small></div>
 </div>
+<button class="jcp-ext-print-btn" onclick="jcpPrintExtractos()" type="button">🖨️ IMPRIMIR / PDF LO SELECCIONADO</button>
 <div class="ext-pro-main">
 <div class="ext-pro-table-wrap">
 <div class="ext-pro-table-head">
@@ -5920,9 +5922,9 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 </div>
 </section>
 </div>
-<script src="./jcp-accounting.js?v=2026.11.08.167"></script>
-<script src="./jcp-sync.js?v=2026.11.08.167"></script>
-<script src="./jcp-images.js?v=2026.11.08.167"></script>
+<script src="./jcp-accounting.js?v=2026.11.08.169"></script>
+<script src="./jcp-sync.js?v=2026.11.08.169"></script>
+<script src="./jcp-images.js?v=2026.11.08.169"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function ensureObligationPaymentFormVisible(){
@@ -8474,7 +8476,7 @@ function paymentDistribution(prefix){const out={};PAYMENT_ACCOUNT_FIELDS.forEach
 function paymentDistributedTotal(prefix){return Object.values(paymentDistribution(prefix)).reduce((s,v)=>s+Number(v||0),0);}
 function payDistInput(prefix,el){formatMoneyInput(el);updatePaymentDistribution(prefix);}
 function clearPaymentDistribution(prefix){PAYMENT_ACCOUNT_FIELDS.forEach(([,suffix])=>{const e=document.getElementById(prefix+'Pay'+suffix);if(e){e.value='';e.disabled=false;}});updatePaymentDistribution(prefix);}
-function updatePaymentDistribution(prefix){const cfg=PAYMENT_CONFIG[prefix];if(!cfg)return false;const total=Math.max(0,Number(cfg.total()||0)),distributed=paymentDistributedTotal(prefix),pending=total-distributed,box=document.getElementById(prefix+'PayDist');if(box)box.classList.toggle('open',total>0);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=money(Math.max(0,v));};put(prefix+'PayTotal',total);put(prefix+'PayDistributed',distributed);const pe=document.getElementById(prefix+'PayPending');if(pe)pe.textContent=pending<0?'EXCEDE '+money(Math.abs(pending)):money(pending);const pb=document.getElementById(prefix+'PayPendingBox'),ok=total>0&&Math.abs(pending)<1;if(pb){pb.classList.toggle('ok',ok);pb.classList.toggle('bad',!ok);}const btn=document.getElementById(cfg.submit);if(btn)btn.disabled=!ok;return ok;}
+function updatePaymentDistribution(prefix){const cfg=PAYMENT_CONFIG[prefix];if(!cfg)return false;const total=Math.max(0,Number(cfg.total()||0)),distributed=paymentDistributedTotal(prefix),pending=total-distributed,box=document.getElementById(prefix+'PayDist');if(box)box.classList.toggle('open',total>0);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=money(Math.max(0,v));};put(prefix+'PayTotal',total);put(prefix+'PayDistributed',distributed);const pe=document.getElementById(prefix+'PayPending');if(pe)pe.textContent=pending<0?'EXCEDE '+money(Math.abs(pending)):money(pending);const pb=document.getElementById(prefix+'PayPendingBox'),ok=(total>0&&Math.abs(pending)<1)||(prefix==='sale'&&total===0&&(document.getElementById('saleMethod')?.value||'')==='creditoTotal'&&(typeof saleNumericValue==='function'?saleNumericValue('salePrice'):0)>0);if(pb){pb.classList.toggle('ok',ok);pb.classList.toggle('bad',!ok);}const btn=document.getElementById(cfg.submit);if(btn)btn.disabled=!ok;return ok;}
 function validatePaymentDistribution(prefix,totalOverride=null){const cfg=PAYMENT_CONFIG[prefix],total=totalOverride===null?Number(cfg?.total?.()||0):Number(totalOverride||0),distributed=paymentDistributedTotal(prefix),diff=total-distributed;if(total<=0){alert('INGRESA UN VALOR VÁLIDO.');return false;}if(Math.abs(diff)>=1){alert(diff>0?'FALTA DISTRIBUIR '+money(diff)+'.':'LA DISTRIBUCIÓN EXCEDE EL VALOR EN '+money(Math.abs(diff))+'.');return false;}return true;}
 function applyPaymentDistribution(state,{prefix,direction,total,operationType,operationId='',receiptNumber='',concept='',date='',createdAt=''}){if(!validatePaymentDistribution(prefix,total))throw new Error('DISTRIBUCIÓN INCOMPLETA.');const dist=paymentDistribution(prefix);Object.entries(dist).forEach(([accountId,amount])=>{if(amount>0)addTreasuryMovement(state,{accountId,direction,amount,operationType,operationId,receiptNumber,concept,date,createdAt,method:accountId==='cash'?'efectivo':'transferencia'});});return dist;}
 function updateSalePaymentTarget(){const price=saleNumericValue('salePrice'),credit=/^credito/.test(document.getElementById('saleMethod')?.value||''),received=credit?saleNumericValue('saleReceived'):price,pending=Math.max(0,price-received),p=document.getElementById('salePending');if(p)p.value=pending?new Intl.NumberFormat('es-CO').format(pending):'';updatePaymentDistribution('sale');try{updateSaleSummary();}catch(e){}}
@@ -9945,9 +9947,12 @@ function renderClientes(){
   const tab=window.jcpDbTab==='proveedor'?'proveedor':'cliente';
   const tabs=document.getElementById('dbTabs');
   if(tabs)tabs.innerHTML='<button type="button" class="'+(tab==='cliente'?'on':'')+'" onclick="setDbTab(\'cliente\')">👤 CLIENTES <small>'+clis.length+'</small></button><button type="button" class="'+(tab==='proveedor'?'on':'')+'" onclick="setDbTab(\'proveedor\')">🏷️ PROVEEDORES <small>'+provs.length+'</small></button>';
-  const rows=tab==='proveedor'?provs:clis;
+  let rows=tab==='proveedor'?provs:clis;
+  const q=String(document.getElementById('dbSearch')?.value||'').trim().toUpperCase(),qd=q.replace(/\D/g,'');
+  const baseCount=rows.length;
+  if(q)rows=rows.filter(c=>String(c.nombre||'').toUpperCase().includes(q)||String(c.direccion||'').toUpperCase().includes(q)||(qd.length>=3&&(String(c.cedula||'').replace(/\D/g,'').includes(qd)||String(c.telefono||'').replace(/\D/g,'').includes(qd))));
   if(!rows.length){
-    el.innerHTML='<div class="database-empty">'+(tab==='proveedor'?'🏷️ NO HAY PROVEEDORES REGISTRADOS TODAVÍA.':'👤 NO HAY CLIENTES REGISTRADOS TODAVÍA.')+'</div>';
+    el.innerHTML='<div class="database-empty">'+(q&&baseCount?'🔎 NO SE ENCONTRÓ NINGÚN '+(tab==='proveedor'?'PROVEEDOR':'CLIENTE')+' CON "'+clientEsc(q)+'".':(tab==='proveedor'?'🏷️ NO HAY PROVEEDORES REGISTRADOS TODAVÍA.':'👤 NO HAY CLIENTES REGISTRADOS TODAVÍA.'))+'</div>';
     return;
   }
   el.innerHTML=
@@ -13332,7 +13337,7 @@ function openAppInfo(){
     return;
   }
   const account=cloudUser?.email||'SIN SESIÓN';
-  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.167\nCuenta de nube: '+account);
+  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.169\nCuenta de nube: '+account);
 }
 function toggleVehicleModuleMenu(e){e.stopPropagation();document.getElementById('vehicleModuleMenu').classList.toggle('open')}function closeVehicleModuleMenu(){document.getElementById('vehicleModuleMenu').classList.remove('open')}function openSecurity(){document.getElementById('securityPanel').classList.add('open')}function closeSecurity(){document.getElementById('securityPanel').classList.remove('open')}document.addEventListener('click',function(e){const w=document.querySelector('.top-menu-wrap');if(w&&!w.contains(e.target))closeTopMenu();const vw=document.querySelector('.vehicle-module-menu-wrap');if(vw&&!vw.contains(e.target))closeVehicleModuleMenu()});const navItems=[
 ['dashboard','Inicio','home'],
@@ -14592,12 +14597,15 @@ window.renderExtractos=function(){
     let voidedRows=voidedCash.slice();
     if(flowType==='income')voidedRows=voidedRows.filter(x=>x.t==='ingreso');
     if(flowType==='expense')voidedRows=voidedRows.filter(x=>x.t==='gasto');
-    if(categoryFilter!=='all')voidedRows=voidedRows.filter(x=>movementCategory(x)===categoryFilter);
+    if(extCats.length)voidedRows=voidedRows.filter(x=>extCats.includes(movementCategory(x)));
+    else if(categoryFilter!=='all')voidedRows=voidedRows.filter(x=>movementCategory(x)===categoryFilter);
     if(accountFilter!=='all')voidedRows=voidedRows.filter(x=>movementAccount(x)===accountFilter);
 
     const displayRows=rows.concat(voidedRows);
     displayRows.sort((a,b)=>ts(b)-ts(a));
     const balances=extractRunningBalances();window.__extRowsV75=displayRows;
+    try{window.__extPrintData={period:range.label,cats:extCats.length?extCats.slice():(categoryFilter!=='all'?[categoryFilter]:[]),cashIn,cashOut,cashFlow,
+      rows:displayRows.map(x=>{const cat=movementCategory(x),bal=balances.get(x)||{before:0,after:0};return {t:ts(x),date:ts(x)?new Date(ts(x)).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'}):(x.date||''),doc:String(x.receiptNumber||x.receipt||x.recibo||x.documentNumber||x.numeroDocumento||''),cat,concept:extractMovementConcept(x,cat),incoming:x.t==='ingreso',v:+x.v||0,voided:!!x.voided,after:bal.after};})};}catch(_p){window.__extPrintData=null;}
     const rowsEl=document.getElementById('extRows');
     if(rowsEl)rowsEl.innerHTML=displayRows.length?displayRows.map((x,i)=>{
       const incoming=x.t==='ingreso',cat=movementCategory(x),bal=balances.get(x)||{before:0,after:0},voided=!!x.voided;
@@ -17302,7 +17310,7 @@ window.jcpRecMatch=function(r,q,exact){
     const title=${JSON.stringify(String(shareTitle||safeFile))};
     const msg=document.getElementById('jcpSupportMsg');
     function setMsg(t){if(msg)msg.textContent=t||'';}
-    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.167',location.href).href)};
+    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.169',location.href).href)};
     const SNAP=${JSON.stringify(String(window.__jcpSnapFor||''))};
     let libP=null;
     function ensureLib(){
@@ -17708,7 +17716,7 @@ window.openRecordCopy=function(number){
 <script id="jcp-excel-export-script">
 (function(){
   'use strict';
-  const VERSION='2026.11.08.167',PREF='jcp_excel_export_preferences_v1';
+  const VERSION='2026.11.08.169',PREF='jcp_excel_export_preferences_v1';
   const val=(o,...keys)=>{for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';};
   const num=(o,...keys)=>Number(val(o,...keys))||0;
   const fmtDate=value=>{if(!value)return '';const text=String(value),plain=text.match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=plain?new Date(Number(plain[1]),Number(plain[2])-1,Number(plain[3])):new Date(value);return Number.isNaN(d.getTime())?text:d.toLocaleDateString('es-CO');};
@@ -21621,7 +21629,7 @@ function jcpParseLicencia(raw){
   function permVals(c){var v1=+c.val1||0,d=+c.diff||0,v2=c.dir==='receive'?v1-d:(c.dir==='pay'?v1+d:v1);return {v1:v1,v2:Math.max(0,v2),d:d,payer:c.dir==='receive'?'PERMUTANTE 2':(c.dir==='pay'?'PERMUTANTE 1':'')};}
   // Copia del contrato: al generarlo se toma una imagen de cada hoja (con las fotos) y se guarda como un solo documento.
   // Las fotos sueltas de cédulas y tarjeta NO se guardan.
-  var H2C=new URL('jcp-print.js?v=2026.11.08.167',location.href).href;
+  var H2C=new URL('jcp-print.js?v=2026.11.08.169',location.href).href;
   function ctToast(t,ok){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100005;max-width:92%;padding:12px 16px;border-radius:12px;font:900 13px Arial,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);background:'+(ok?'#1f7a45':'#9b1c1c')+';color:#fff';document.body.appendChild(d);setTimeout(function(){d.remove();},ok?3500:7000);}catch(e){}}
   var CT_STORING={};
   function ctStorePages(num,out){if(!out||!out.length)return false;if(CT_STORING[num])return true;CT_STORING[num]=true;setTimeout(function(){delete CT_STORING[num];},600000);var sz=out.reduce(function(a,x){return a+String(x).length;},0);jcpCtLog(num+': '+out.length+' HOJAS CAPTURADAS ('+Math.round(sz/1024)+' KB). GUARDANDO…');var tries=0;jcpPersistLater(function(){tries++;var ct=ctFindSaved(num);if(!ct){if(tries%5===1)jcpCtLog(num+': EL CONTRATO TODAVÍA NO ESTÁ GUARDADO, ESPERANDO…');return false;}delete CT_STORING[num];if(ct.pages&&ct.pages.length)return;ct.pages=out;ct.pagesAt=new Date().toISOString();setTimeout(function(){var c2=ctFindSaved(num);jcpCtLog(num+': '+((c2&&c2.pages&&c2.pages.length)?'✅ COPIA GUARDADA':'⚠️ NO QUEDÓ GUARDADA'));},50);},'LA COPIA DEL CONTRATO');return true;}
@@ -22377,7 +22385,7 @@ function jcpParseLicencia(raw){
     }
     if(window.__ctHtmlOnly){window.__ctHtmlOut=html;return;}
     var _cap=false;  // ya no se toma pantallazo: el contrato queda guardado como documento (datos + fotos)
-    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.167');}catch(_e){}}
+    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.169');}catch(_e){}}
     if(_cap){try{ctJobPut(c.numero,html);}catch(_e){}setTimeout(ctImportSnaps,25000);setTimeout(ctImportSnaps,45000);}
     if(typeof window.openSupportDocument==='function'){window.__jcpSnapFor=_cap?c.numero:'';if(_cap)jcpCtLog(c.numero+': VENTANA DEL CONTRATO ABIERTA, TOMANDO COPIA ALLÁ');try{window.openSupportDocument(html,'CONTRATO_'+(c.numero||V.placa||''),'Contrato '+(c.numero||''),w);}finally{window.__jcpSnapFor='';}return;}
     if(_cap)ctCapturePages(html,c.numero);
@@ -22390,7 +22398,7 @@ function jcpParseLicencia(raw){
 window.jcpCtLog=function(msg){try{var k='jcp_ctcap_log',a=JSON.parse(localStorage.getItem(k)||'[]');var t=new Date();a.unshift(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2)+' '+String(msg).slice(0,160));localStorage.setItem(k,JSON.stringify(a.slice(0,40)));}catch(e){}try{console.log('[contrato]',msg);}catch(e){}};
 window.jcpCtLogGet=function(n){try{return JSON.parse(localStorage.getItem('jcp_ctcap_log')||'[]').slice(0,n||8);}catch(e){return [];}};
 window.jcpPrintLib=function(){
-  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.167',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
+  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.169',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
   return window.__jcpPrintLibP;
 };
 window.jcpInjectPrintLib=function(win){
@@ -22626,7 +22634,7 @@ window.jcpPersistLater=function(fn,label,tries){
   if(window.jcpCloudBootstrapReady===true)start();else window.addEventListener('jcp-cloud-bootstrap-ready',start,{once:true});
 })();
 </script>
-<script src="./app-update.js?v=2026.11.08.167"></script>
+<script src="./app-update.js?v=2026.11.08.169"></script>
 <script>
 /* JCP: resaltar casillas obligatorias (rojo vacío / verde lleno) en Facturar venta y Permuta */
 (function(){
@@ -22701,6 +22709,150 @@ window.jcpPersistLater=function(fn,label,tries){
   };
 })();
 </script>
+<style id="jcp-ext-print-css">.jcp-ext-print-btn{display:block;width:100%;margin:8px 0 10px;padding:12px 14px;border-radius:12px;border:1px solid #6b5520;background:linear-gradient(180deg,#2a2210,#17130b);color:#f0d27a;font-weight:900;font-size:13px;letter-spacing:.6px;cursor:pointer}</style>
+<script id="jcp-ext-print">
+/* Extractos: imprimir / PDF de lo que está filtrado en pantalla */
+window.jcpPrintExtractos=function(){
+  try{if(typeof renderExtractos==='function')renderExtractos();}catch(e){}
+  var d=window.__extPrintData;
+  if(!d||!d.rows||!d.rows.length){alert('NO HAY MOVIMIENTOS SELECCIONADOS PARA IMPRIMIR.');return;}
+  var w=window.open('','_blank');if(!w){alert('EL NAVEGADOR BLOQUEÓ LA VENTANA. HABILITA VENTANAS EMERGENTES.');return;}
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var m=function(v){return typeof money==='function'?money(v):'$ '+new Intl.NumberFormat('es-CO').format(Math.round(v||0));};
+  var rows=d.rows.slice().sort(function(a,b){return a.t-b.t;});
+  var per=26,pages=[];for(var i=0;i<rows.length;i+=per)pages.push(rows.slice(i,i+per));
+  var now=new Date().toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'});
+  var cats=d.cats&&d.cats.length?d.cats.join(' · '):'TODAS LAS CATEGORÍAS';
+  var head=function(n){return '<div class="hd"><img src="'+(typeof supportLogoSrc==='function'?supportLogoSrc():'logo-colombiautos.jpg')+'"><div class="tt"><b>EXTRACTO DE MOVIMIENTOS</b><span>COLOMBIAUTOS JP · GENERADO '+esc(now)+'</span></div><div class="pgn">PÁG. '+n+' DE '+pages.length+'</div></div>';};
+  var filt='<div class="ft"><div><span>PERÍODO</span><b>'+esc(d.period)+'</b></div><div><span>CATEGORÍAS</span><b>'+esc(cats)+'</b></div></div>'+
+    '<div class="sm"><div class="g"><span>↑ ENTRADAS</span><b>'+m(d.cashIn)+'</b></div><div class="r"><span>↓ SALIDAS</span><b>'+m(d.cashOut)+'</b></div><div class="b"><span>BALANCE</span><b>'+m(d.cashFlow)+'</b></div></div>';
+  var th='<div class="tr th"><span>FECHA</span><span>CATEGORÍA / CONCEPTO</span><span>ENTRADA</span><span>SALIDA</span><span>SALDO</span></div>';
+  var row=function(x){return '<div class="tr'+(x.voided?' vd':'')+'"><span>'+esc(x.date)+(x.doc?'<small>'+esc(x.doc)+'</small>':'')+'</span><span><b>'+esc(x.cat)+(x.voided?' · ANULADO':'')+'</b><small>'+esc(x.concept)+'</small></span><span class="in">'+(x.incoming?(x.voided?m(0):m(x.v)):'')+'</span><span class="out">'+(!x.incoming?(x.voided?m(0):m(x.v)):'')+'</span><span>'+(x.voided?'—':m(x.after))+'</span></div>';};
+  var body=pages.map(function(pg,i){var last=i===pages.length-1;return '<section class="pg">'+head(i+1)+(i===0?filt:'')+'<div class="tb">'+th+pg.map(row).join('')+'</div>'+(last?'<div class="tot"><span>TOTAL ENTRADAS <b class="in">'+m(d.cashIn)+'</b></span><span>TOTAL SALIDAS <b class="out">'+m(d.cashOut)+'</b></span><span>BALANCE <b>'+m(d.cashFlow)+'</b></span><span>'+rows.length+' MOVIMIENTOS</span></div>':'')+'<div class="fo">EXTRACTO INTERNO · COLOMBIAUTOS JP · LOS MOVIMIENTOS ANULADOS SE MUESTRAN EN CERO Y NO SUMAN</div></section>';}).join('');
+  var css='*{box-sizing:border-box}body{margin:0;background:#e9e9e9;font-family:Arial,Helvetica,sans-serif;color:#111}'+
+    '.pg{width:1000px;min-height:1294px;margin:0 auto 14px;background:#fff;padding:34px 36px 60px;position:relative}'+
+    '.hd{display:flex;align-items:center;gap:16px;border-bottom:3px solid #c9a23a;padding-bottom:12px}.hd img{height:62px}.tt{flex:1}.tt b{display:block;font-size:26px;letter-spacing:.5px}.tt span{font-size:12px;color:#666;font-weight:700}.pgn{font-size:12px;font-weight:900;color:#8a6510}'+
+    '.ft{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:14px 0 10px}.ft div,.sm div{border:1px solid #e2d3a6;border-radius:10px;padding:8px 12px;background:#fbf7ec}.ft span,.sm span{display:block;font-size:10px;font-weight:900;color:#8a6510;letter-spacing:.6px}.ft b{font-size:13px}'+
+    '.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.sm b{font-size:22px}.sm .g b{color:#13853d}.sm .r b{color:#c22}'+
+    '.tb{border:1px solid #d9c690;border-radius:10px;overflow:hidden}.tr{display:grid;grid-template-columns:130px 1fr 130px 130px 140px;border-top:1px solid #eee3c4;font-size:12px}.tr:first-child{border-top:0}.tr span{padding:7px 9px;line-height:15px}.tr span:nth-child(n+3){text-align:right;font-weight:800}'+
+    '.tr small{display:block;color:#666;font-size:11px;font-weight:600}.th{background:#f5ead0;font-weight:900;color:#8a6510;font-size:11px;letter-spacing:.5px}.th span{text-align:center!important}.in{color:#13853d}.out{color:#c22}.vd{color:#999;text-decoration:line-through}.vd small{text-decoration:line-through}'+
+    '.tot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:2px solid #c9a23a;border-radius:10px;background:#fbf7ec;font-size:12px;font-weight:900}.tot b{font-size:15px;margin-left:6px}'+
+    '.fo{position:absolute;left:36px;right:36px;bottom:22px;text-align:center;font-size:10px;color:#888;font-weight:700;border-top:1px solid #eee;padding-top:8px}'+
+    '@media print{body{background:#fff}.pg{margin:0;zoom:.763;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@page{size:letter portrait;margin:7mm}'+
+    'html.jcp-pdf .pg{margin:0}';
+  var html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1040"><title>Extracto</title><style>'+css+'</style></head><body>'+body+'</body></html>';
+  var key='EXTRACTO_'+new Date().toISOString().slice(0,10);
+  if(typeof window.openSupportDocument==='function')window.openSupportDocument(html,key,'Extracto de movimientos',w);
+  else{w.document.open();w.document.write(html);w.document.close();}
+};
+</script>
+<script id="jcp-view-print">
+/* Imprimir / PDF en cada módulo: imprime lo que está filtrado en pantalla, en hoja carta y fondo blanco */
+(function(){
+  var VIEWS={
+    vehiculos:{t:'INVENTARIO DE VEHÍCULOS',sel:['#vehList']},
+    ventas:{t:'HISTORIAL DE VENTAS Y PERMUTAS',sel:['#salesHistoryPanel','#permutaHistoryPanel']},
+    clientes:{t:'BASE DE DATOS DE CLIENTES',sel:['#clientesList']},
+    tareas:{t:'LISTA DE TAREAS',sel:['#tasksList']},
+    historialObligaciones:{t:'HISTORIAL DE CUENTAS POR PAGAR'},
+    obligacionesPendientes:{t:'CUENTAS POR PAGAR PENDIENTES'},
+    obligaciones:{t:'CUENTAS POR PAGAR'},
+    historialUtilidadesVehiculos:{t:'UTILIDADES POR VEHÍCULO'},
+    historialUtilidades:{t:'HISTORIAL DE RETIROS DE UTILIDADES'},
+    utilidades:{t:'UTILIDADES'},
+    resumenMensualUtil:{t:'RESUMEN MENSUAL'},
+    acumuladoCadenas:{t:'CADENAS'},
+    gastosFijos:{t:'GASTOS FIJOS'},
+    disponibleDetalle:{t:'DISPONIBLE'},
+    detalleCapital:{t:'DETALLE DEL CAPITAL'},
+    capitalFinanciacion:{t:'CAPITAL Y FINANCIACIÓN'},
+    historialCapitalFinanciacion:{t:'HISTORIAL DE CAPITAL Y FINANCIACIÓN'},
+    cuentasEfectivo:{t:'CUENTAS Y EFECTIVO'},
+    carteraVehiculos:{t:'CUENTAS POR COBRAR · VEHÍCULOS'},
+    carteraPrestamos:{t:'CUENTAS POR COBRAR · PRÉSTAMOS'},
+    registros:{t:'REGISTROS'},
+    estadoCuenta:{t:'ESTADO DE CUENTA'},
+    auditoriaFinanciera:{t:'AUDITORÍA FINANCIERA'},
+    contabilidadDetalle:{t:'CONTABILIDAD'},
+    contabilidadLibros:{t:'LIBROS Y ESTADOS FINANCIEROS'}
+  };
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function visible(el){if(!el||!el.isConnected)return false;var cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden';}
+  function filtersOf(view){
+    var out=[];
+    [].forEach.call(view.querySelectorAll('select,input'),function(el){
+      if(!visible(el)||el.type==='hidden'||el.type==='file'||el.type==='checkbox'||el.type==='radio')return;
+      var v='';if(el.tagName==='SELECT'){var o=el.options[el.selectedIndex];v=o?o.text:'';if(!el.value||/^(all|todos?)$/i.test(el.value))return;}else v=el.value;
+      if(!String(v).trim())return;
+      var lab='';var l=el.closest('label');if(l){lab=(l.querySelector('span')||l).textContent;}if(!lab)lab=el.getAttribute('placeholder')||el.getAttribute('aria-label')||'';
+      lab=String(lab).replace(String(v),'').replace(/\s+/g,' ').trim().slice(0,40)||'FILTRO';
+      if(el.type==='date'){var m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)v=m[3]+'/'+m[2]+'/'+m[1];}
+      out.push([lab.toUpperCase(),String(v).toUpperCase()]);
+    });
+    return out;
+  }
+  function cleanClone(el){
+    var c=el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('input,select,textarea'),function(x){var l=x.closest('label');if(l&&c.contains(l)&&l!==c)l.remove();else x.remove();});
+    [].forEach.call(c.querySelectorAll('button,.jcp-view-print-btn,script,.unified-module-header,[data-history-filter],.ext-pro-filter,.no-print'),function(x){x.remove();});
+    [].forEach.call(c.querySelectorAll('[onclick]'),function(x){x.removeAttribute('onclick');});
+    [].forEach.call(c.querySelectorAll('[id]'),function(x){x.setAttribute('data-oid',x.id);x.removeAttribute('id');});
+    return c;
+  }
+  window.jcpPrintView=function(viewId){
+    var view=document.getElementById(viewId),cfg=VIEWS[viewId]||{};
+    if(!view){alert('NO SE ENCONTRÓ EL MÓDULO.');return;}
+    var w=window.open('','_blank');if(!w){alert('EL NAVEGADOR BLOQUEÓ LA VENTANA. HABILITA VENTANAS EMERGENTES.');return;}
+    var parts=[];
+    if(cfg.sel){cfg.sel.forEach(function(q){var el=view.querySelector(q);if(el&&visible(el))parts.push(cleanClone(el).outerHTML);});}
+    else{[].forEach.call(view.children,function(ch){if(ch.classList.contains('unified-module-header')||ch.classList.contains('no-print')||/^(BUTTON|SCRIPT|STYLE|INPUT|SELECT)$/.test(ch.tagName)||!visible(ch))return;var c=cleanClone(ch);if(c.textContent.replace(/\s+/g,'').length)parts.push(c.outerHTML);});}
+    if(!parts.length){w.close();alert('NO HAY INFORMACIÓN PARA IMPRIMIR EN ESTE MÓDULO.');return;}
+    var styles=[].map.call(document.querySelectorAll('style'),function(st){return st.textContent;}).join('\n');
+    var title=cfg.t||((view.querySelector('.unified-module-title')||{}).textContent||'REPORTE').replace(/^[^A-ZÁÉÍÓÚÑ0-9]+/,'').trim();
+    var f=filtersOf(view),now=new Date().toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'});
+    var logo=typeof supportLogoSrc==='function'?supportLogoSrc():'logo-colombiautos.jpg';
+    var light='html,body{background:#fff!important;min-width:0!important}body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}'+
+      '.pv *{background:transparent!important;background-image:none!important;color:#1a1a1a!important;box-shadow:none!important;text-shadow:none!important;border-color:#d9c690!important;-webkit-text-fill-color:currentColor!important;max-width:100%!important;animation:none!important;transition:none!important}'+
+      '.pv img{max-height:160px}.pv{position:static!important}.pv .view{display:block!important}'+
+      '.pv [class*="green"],.pv .positive,.pv .in,.pv [class*="ok"]{color:#13853d!important}.pv [class*="red"],.pv .negative,.pv .out,.pv [class*="bad"]{color:#c22!important}'+
+      '.pg{width:1000px;min-height:1294px;margin:0 auto 14px;background:#fff!important;padding:30px 34px 54px;position:relative;box-sizing:border-box}'+
+      '.pvh{display:flex;align-items:center;gap:16px;border-bottom:3px solid #c9a23a;padding-bottom:12px;margin-bottom:12px}.pvh img{height:58px}.pvh .tt{flex:1}.pvh b{display:block;font-size:24px;color:#111}.pvh span{font-size:12px;color:#666;font-weight:700}.pvh .pn{font-size:12px;font-weight:900;color:#8a6510;flex:0 0 auto;white-space:nowrap}.pvb *:not(img){max-width:none!important}.pvb>*{width:auto!important;margin-left:0!important;margin-right:0!important}'+
+      '.pvf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.pvf div{border:1px solid #e2d3a6;border-radius:9px;padding:6px 10px;background:#fbf7ec}.pvf span{display:block;font-size:9px;font-weight:900;color:#8a6510}.pvf b{font-size:12px}'+
+      '.pvfoot{position:absolute;left:34px;right:34px;bottom:18px;text-align:center;font-size:10px;color:#888;font-weight:700;border-top:1px solid #eee;padding-top:7px}'+
+      '@media print{body{background:#fff}.pg{margin:0;zoom:.763;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@page{size:letter portrait;margin:7mm}html.jcp-pdf .pg{margin:0}';
+    var head='<div class="pvh"><img src="'+esc(logo)+'"><div class="tt"><b>'+esc(title)+'</b><span>COLOMBIAUTOS JP · GENERADO '+esc(now)+'</span></div><div class="pn"></div></div>';
+    var fil=f.length?'<div class="pvf">'+f.map(function(x){return '<div><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>';}).join('')+'</div>':'';
+    var pager="(function(){var src=document.getElementById('pvsrc'),out=document.getElementById('pvout'),H=1294-30-54-20;"+
+      "function mk(){var p=document.createElement('section');p.className='pg pv';p.innerHTML=document.getElementById('pvhead').innerHTML;var b=document.createElement('div');b.className='pvb';p.appendChild(b);var ft=document.createElement('div');ft.className='pvfoot';ft.textContent='REPORTE INTERNO · COLOMBIAUTOS JP';p.appendChild(ft);out.appendChild(p);return p;}"+
+      "function room(p){return H-(p.querySelector('.pvb').offsetTop-p.offsetTop)-p.querySelector('.pvb').offsetHeight;}"+
+      "var page=mk();var first=true;if(document.getElementById('pvfil'))page.querySelector('.pvb').appendChild(document.getElementById('pvfil'));"+
+      "function place(el,wrapChain){var tgt=page.querySelector('.pvb');var holder=tgt;wrapChain.forEach(function(wc){var last=holder.lastElementChild;if(!last||last.getAttribute('data-wk')!==wc.k){var n=wc.el.cloneNode(false);n.setAttribute('data-wk',wc.k);holder.appendChild(n);last=n;}holder=last;});holder.appendChild(el);"+
+      "if(room(page)<0&&tgt.textContent.replace(/\\s+/g,'').length>el.textContent.replace(/\\s+/g,'').length){el.remove();page=mk();place(el,wrapChain);}}"+
+      "var K=0;function walk(el,chain){var tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;width:932px';document.body.appendChild(tmp);tmp.appendChild(el.cloneNode(true));var h=tmp.offsetHeight;tmp.remove();"+
+      "if(h<=H*0.9||!el.children.length){place(el,chain);return;}var k='w'+(K++);var kids=[].slice.call(el.children);var nc=chain.concat([{el:el,k:k}]);kids.forEach(function(c){walk(c,nc);});}"+
+      "[].slice.call(src.children).forEach(function(c){walk(c,[]);});src.remove();var ps=document.querySelectorAll('.pg');[].forEach.call(ps,function(p,i){var n=p.querySelector('.pn');if(n)n.textContent='PÁG. '+(i+1)+' DE '+ps.length;});})();";
+    var html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1040"><title>'+esc(title)+'</title><style>'+styles+'</style><style>'+light+'</style></head><body>'+
+      '<template id="pvhead">'+head+'</template>'+(fil?'<div id="pvfil">'+fil+'</div>':'')+
+      '<div id="pvsrc" class="pv" style="width:932px">'+parts.join('')+'</div><div id="pvout"></div><script>window.addEventListener("load",function(){'+pager+'});<\/script></body></html>';
+    var key=(title.replace(/[^A-Z0-9]+/gi,'_')+'_'+new Date().toISOString().slice(0,10)).toUpperCase();
+    if(typeof window.openSupportDocument==='function')window.openSupportDocument(html,key,title,w);
+    else{w.document.open();w.document.write(html);w.document.close();}
+  };
+  function addButtons(){
+    Object.keys(VIEWS).forEach(function(id){
+      var v=document.getElementById(id);if(!v||v.querySelector('.jcp-view-print-btn'))return;
+      var b=document.createElement('button');b.type='button';b.className='jcp-view-print-btn no-print';b.textContent='🖨️ IMPRIMIR / PDF';
+      b.onclick=function(){window.jcpPrintView(id);};
+      var h=v.querySelector('.unified-module-header');
+      if(h&&h.parentNode===v)h.insertAdjacentElement('afterend',b);else v.insertBefore(b,v.firstChild);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButtons);else addButtons();
+  window.addEventListener('load',addButtons);
+})();
+</script>
+<style id="jcp-view-print-css">.jcp-view-print-btn{display:block;margin:6px 0 10px auto;padding:9px 14px;border-radius:11px;border:1px solid #6b5520;background:linear-gradient(180deg,#2a2210,#17130b);color:#f0d27a;font-weight:900;font-size:12px;letter-spacing:.5px;cursor:pointer}</style>
+<style id="jcp-db-search-css">.db-search{display:flex;align-items:center;gap:8px;margin:8px 0 10px;padding:0 10px;border:1px solid #4a3d1c;border-radius:12px;background:#0f0d08}.db-search span{font-size:15px}.db-search input{flex:1;min-width:0;border:0!important;background:transparent!important;color:#f3e7c4;font-weight:800;font-size:14px;padding:12px 2px!important;outline:none;box-shadow:none!important;text-transform:uppercase}.db-search button{border:0;background:#2a2210;color:#d4af37;border-radius:50%;width:28px;height:28px;font-weight:900;cursor:pointer;padding:0}</style>
 <script id="jcp-hw-back">
 /* Botón/gesto "atrás" del dispositivo (tablet, Android, gesto del iPhone): hace lo mismo que el botón atrás de la app */
 (function(){
