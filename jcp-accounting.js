@@ -130,6 +130,20 @@
       const cash=moneyLines(a,value,dir,m,m._refs);
       push(a,[...cash,line(code,dir==='out'?value:0,dir==='in'?value:0)]);
     }
+    // Anulaciones: un movimiento anulado cuyo reverso quedó en tesorería se revierte con el mismo asiento invertido.
+    for(const m of groups.values()){
+      if(!m.voided||m.isReversal)continue;
+      const ids=new Set([m.id,m.capitalOpId,m.expenseOperationId,...m._refs].filter(Boolean).map(String));
+      const rev=treasury.filter(t=>t.isReversal&&!used.has(String(t.id))&&ids.has(String(t.operationId)));
+      if(!rev.length)continue;
+      const a=meta({createdAt:m.voidedAt||rev[0].createdAt,date:m.voidedAt||rev[0].date},'acc_void_'+(m.id||m._index),'REVERSIÓN '+(m.c||''),{isReversal:true});
+      const orig=entries.find(e=>e.id==='acc_'+(m.id||m._index));if(!orig)continue;
+      const value=rev.reduce((s,t)=>s+num(t.amount),0);
+      const other=orig.lines.filter(l=>!Object.values(ACCOUNTS).includes(l.code)&&l.code!=='119999');
+      if(Math.abs(other.reduce((s,l)=>s+l.debit+l.credit,0)-value)>TOLERANCE)continue;
+      const cash=moneyLines(a,value,rev[0].direction,m,[...ids]);
+      push(a,[...cash,...other.map(l=>line(l.code,l.credit,l.debit,'REVERSIÓN'))]);
+    }
     const incoming=new Set(list(state.permutas).map(p=>String(p.incomingVehicleId||p.incomingVehicle?.id||''))),seen=new Set();
     for(const v of [...list(state.veh),...list(state.sold)]){
       const id=String(v.id||'');if(!id||seen.has(id))continue;seen.add(id);
@@ -176,6 +190,13 @@
         lines.push(...moneyLines(a,difference,'out',p));
       }
       push(a,lines);
+      if(p.voided){
+        const r=meta({createdAt:p.voidedAt||p.createdAt,date:p.voidedAt||p.date},a.id+'_void','REVERSIÓN '+a.concept,{isReversal:true,cashClass:'investing'});
+        const rl=lines.filter(l=>!Object.values(ACCOUNTS).includes(l.code)&&l.code!=='119999').map(l=>line(l.code,l.credit,l.debit,'REVERSIÓN'));
+        if(difference>0&&p.differenceDirection==='receive'&&received>0)rl.push(...moneyLines(r,received,'out',p));
+        else if(difference>0&&p.differenceDirection==='pay')rl.push(...moneyLines(r,difference,'in',p));
+        push(r,rl);
+      }
     }
     for(const [i,p] of list(state.pres).entries()){
       const a=meta(p,'acc_loan_'+(p.id||i),'PRÉSTAMO — '+(p.n||''),{cashClass:'investing'});
