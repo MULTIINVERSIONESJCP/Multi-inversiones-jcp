@@ -63,7 +63,7 @@ window.jcpArchiveToIdb=function(key,val){
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>COLOMBIAUTOS JP - V2026.11.08.247</title>
+<title>COLOMBIAUTOS JP - V2026.11.08.251</title>
 <style id="jcp-consolidated-styles-v2026-09-14-2">
 :root{--bg:#090909;--card:#141414;--card2:#1b1b1b;--gold:#d4af37;--text:#f5f5f5;--muted:#a8a8a8;--green:#39d98a;--red:#ff6868}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}input,textarea,select{text-transform:uppercase}
@@ -6007,9 +6007,9 @@ img.brand-logo,img.unified-module-logo,img.inventory-inline-logo,img.acc-logo{ba
 </div>
 </section>
 </div>
-<script src="./jcp-accounting.js?v=2026.11.08.247"></script>
-<script src="./jcp-sync.js?v=2026.11.08.247"></script>
-<script src="./jcp-images.js?v=2026.11.08.247"></script>
+<script src="./jcp-accounting.js?v=2026.11.08.251"></script>
+<script src="./jcp-sync.js?v=2026.11.08.251"></script>
+<script src="./jcp-images.js?v=2026.11.08.251"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function ensureObligationPaymentFormVisible(){
@@ -13655,7 +13655,7 @@ function openAppInfo(){
     return;
   }
   const account=cloudUser?.email||'SIN SESIÓN';
-  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.247\nCuenta de nube: '+account);
+  alert('COLOMBIAUTOS JP\nVersión instalada: 2026.11.08.251\nCuenta de nube: '+account);
 }
 function toggleVehicleModuleMenu(e){e.stopPropagation();document.getElementById('vehicleModuleMenu').classList.toggle('open')}function closeVehicleModuleMenu(){document.getElementById('vehicleModuleMenu').classList.remove('open')}function openSecurity(){document.getElementById('securityPanel').classList.add('open')}function closeSecurity(){document.getElementById('securityPanel').classList.remove('open')}document.addEventListener('click',function(e){const w=document.querySelector('.top-menu-wrap');if(w&&!w.contains(e.target))closeTopMenu();const vw=document.querySelector('.vehicle-module-menu-wrap');if(vw&&!vw.contains(e.target))closeVehicleModuleMenu()});const navItems=[
 ['dashboard','Inicio','home'],
@@ -17694,7 +17694,7 @@ window.jcpRecMatch=function(r,q,exact){
     const title=${JSON.stringify(String(shareTitle||safeFile))};
     const msg=document.getElementById('jcpSupportMsg');
     function setMsg(t){if(msg)msg.textContent=t||'';}
-    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.247',location.href).href)};
+    const LIB=${JSON.stringify(new URL('jcp-print.js?v=2026.11.08.251',location.href).href)};
     const SNAP=${JSON.stringify(String(window.__jcpSnapFor||''))};
     let libP=null;
     function ensureLib(){
@@ -18100,7 +18100,7 @@ window.openRecordCopy=function(number){
 <script id="jcp-excel-export-script">
 (function(){
   'use strict';
-  const VERSION='2026.11.08.247',PREF='jcp_excel_export_preferences_v1';
+  const VERSION='2026.11.08.251',PREF='jcp_excel_export_preferences_v1';
   const val=(o,...keys)=>{for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return '';};
   const num=(o,...keys)=>Number(val(o,...keys))||0;
   const fmtDate=value=>{if(!value)return '';const text=String(value),plain=text.match(/^(\d{4})-(\d{2})-(\d{2})$/);const d=plain?new Date(Number(plain[1]),Number(plain[2])-1,Number(plain[3])):new Date(value);return Number.isNaN(d.getTime())?text:d.toLocaleDateString('es-CO');};
@@ -21310,7 +21310,7 @@ window.jcpExtractMov=function(){
       extra:[
         {name:'CUENTAS',title:'SALDOS POR CUENTA',sub:'Saldo inicial + entradas − salidas = saldo al corte (incluye transferencias entre cuentas).',headers:['CUENTA','SALDO INICIAL','ENTRADAS','SALIDAS','SALDO AL CORTE'],widths:[20,17,17,17,17],money:[1,2,3],
           rows:ACC.map(function(a){var b=m.byAccount[a[0]]||{in:0,out:0};return [a[1],n(m.opening[a[0]]),b.in,b.out];}),calc:{col:4,formula:function(r){return 'B'+r+'+C'+r+'-D'+r;},value:function(row){return row[1]+row[2]-row[3];}}},
-        {name:'VENTAS',title:'VENTAS Y PERMUTAS DEL PERÍODO',sub:'Ventas y permutas registradas entre '+fmtTs(m.from)+' y '+fmtTs(cutoff)+' (sin anuladas). En las permutas, PRECIO es la diferencia y RECIBIDO la plata que entró; si la pagaste tú, sale en negativo. Lo cobrado en efectivo o bancos aparece en MOVIMIENTOS.',headers:['FECHA','TIPO','PLACA','VEHÍCULO','CLIENTE','PRECIO / DIFERENCIA','RECIBIDO EN PLATA','SALDO FIADO','UTILIDAD'],widths:[17,20,11,44,28,16,16,14,15],money:[5,6,7,8],rows:sales},
+        {name:'VENTAS',title:'VENTAS Y PERMUTAS DEL PERÍODO',sub:'Ventas y permutas registradas entre '+fmtTs(m.from)+' y '+fmtTs(cutoff)+' (sin anuladas). En las permutas, PRECIO es la diferencia y RECIBIDO la plata que entró; si la pagaste tú, sale en negativo. Lo cobrado en efectivo o bancos aparece en MOVIMIENTOS.',headers:['FECHA','TIPO','PLACA','VEHÍCULO','CLIENTE','PRECIO / DIFERENCIA','RECIBIDO EN PLATA','SALDO A CRÉDITO','UTILIDAD'],widths:[17,20,11,44,28,16,16,14,15],money:[5,6,7,8],rows:sales},
         {name:'G.V',title:'GASTOS DE VEHÍCULOS DEL PERÍODO',sub:'Gastos registrados en el período (sin anulados).',headers:['FECHA','PLACA','VEHÍCULO','CONCEPTO','VALOR','SOPORTE'],widths:[17,11,26,40,15,13],money:[4],rows:gv},
         {name:'G.O',title:'GASTOS OPERACIONALES DEL PERÍODO',sub:'Gastos registrados en el período (sin anulados).',headers:['FECHA','CATEGORÍA','CONCEPTO','VALOR','SOPORTE'],widths:[17,20,46,15,13],money:[3],rows:go,note:'DE ESTOS, GASTOS PERSONALES JEISSON PEÑA: '+goPN+(goPN===1?' gasto':' gastos')+' por '+money(goPJ)+'.'},
         {name:'CAPITAL Y APORTES',title:'CAPITAL Y APORTES — LO QUE ES TUYO',sub:'Capital inicial y aportes propios hasta el corte ('+fmtTs(cutoff)+'). Aportado en el período cuadra con la línea "Capital y aportes" de la cascada.',
@@ -21417,12 +21417,11 @@ window.jcpExtractMov=function(){
       sd.forEach(function(x){if(x.tipo==='VENTA'&&x.cost==null){var sv=list(data.sold).find(function(v){return v&&v.sale&&String(v.sale.receiptNumber||'')===String(x.doc);});if(sv){x.cost=n(sv.c);x.gas=n(sv.g);}}st2.cost+=n(x.cost);st2.gas+=n(x.gas);});
       sd.forEach(function(x){st2.price+=n(x.price);st2.rec+=n(x.rec);st2.fiado+=n(x.fiado);st2.util+=n(x.util);if(x.tipo==='VENTA')nv++;else np++;});
       var gc=function(v){return '<b style="color:'+(n(v)<0?'#b42318':'#157a3c')+'">'+money(v)+'</b>';};
-      salesH='<h3>DETALLE DE VENTAS Y PERMUTAS <span style="font-weight:400;color:#777">· '+nv+(nv===1?' venta':' ventas')+' y '+np+(np===1?' permuta':' permutas')+' (sin anuladas)</span></h3><table class="dt"><tr class="hr"><td><b>VEHÍCULO</b></td><td class="r"><b>COSTO</b></td><td class="r"><b>GASTOS</b></td><td class="r"><b>PRECIO / DIF.</b></td><td class="r"><b>COBRADO</b></td><td class="r"><b>FIADO</b></td><td class="r"><b>GANANCIA</b></td></tr>'
+      salesH='<h3>DETALLE DE VENTAS Y PERMUTAS <span style="font-weight:400;color:#777">· '+nv+(nv===1?' venta':' ventas')+' y '+np+(np===1?' permuta':' permutas')+' (sin anuladas)</span></h3><table class="dt"><tr class="hr"><td><b>VEHÍCULO</b></td><td class="r"><b>COSTO</b></td><td class="r"><b>GASTOS</b></td><td class="r"><b>TOTAL</b></td><td class="r"><b>VENTA</b></td><td class="r"><b>UTILIDAD</b></td></tr>'
         +sd.map(function(x){var per=x.tipo!=='VENTA';return '<tr><td><b>'+esc(x.veh)+'</b><br><small style="color:#777">'+esc(new Date(x.t).toLocaleDateString('es-CO'))+' · '+esc(per?'PERMUTA ':'VENTA ')+esc(x.doc||'')+(x.cli?' · '+esc(x.cli):'')+'</small></td>'
-          +'<td class="r">'+(per?'':money(x.cost))+'</td><td class="r">'+(per?'':money(x.gas))+'</td><td class="r">'+money(x.price)+'</td><td class="r">'+money(x.rec)+'</td><td class="r">'+(n(x.fiado)?money(x.fiado):'')+'</td>'
-          +'<td class="r">'+(per?'<small style="color:#777">al vender el carro recibido</small>':gc(x.util))+'</td></tr>';}).join('')
-        +'<tr class="t"><td>TOTAL</td><td class="r">'+money(st2.cost)+'</td><td class="r">'+money(st2.gas)+'</td><td class="r">'+money(st2.price)+'</td><td class="r">'+money(st2.rec)+'</td><td class="r">'+money(st2.fiado)+'</td><td class="r">'+gc(st2.util)+'</td></tr></table>'
-        +'<div style="font-size:10px;color:#777;margin-top:4px">Cobrado es lo que entró el día de la venta (suma en la cascada). Lo fiado pasa a cuentas por cobrar.</div>';}
+          +(per?'<td class="r"></td><td class="r"></td><td class="r"></td><td class="r">'+money(x.price)+'<br><small style="color:#777">diferencia</small></td><td class="r"><small style="color:#777">al vender el carro recibido</small></td>'
+               :'<td class="r">'+money(x.cost)+'</td><td class="r">'+money(x.gas)+'</td><td class="r"><b>'+money(n(x.cost)+n(x.gas))+'</b></td><td class="r">'+money(x.price)+'</td><td class="r">'+gc(x.util)+'</td>')+'</tr>';}).join('')
+        +'<tr class="t"><td>TOTAL</td><td class="r">'+money(st2.cost)+'</td><td class="r">'+money(st2.gas)+'</td><td class="r">'+money(st2.cost+st2.gas)+'</td><td class="r">'+money(sd.filter(function(x){return x.tipo==='VENTA';}).reduce(function(a,x){return a+n(x.price);},0))+'</td><td class="r">'+gc(st2.util)+'</td></tr></table>';}
     if(detH)detH='<div class="brk"></div><div><h1 style="font-size:16px;margin-top:6px">DETALLE AL CORTE</h1><h2>Cada préstamo, cuenta por cobrar, vehículo y deuda, con su saldo al '+esc(fmtTs(Date.parse(c.cutoffAt)))+'</h2></div>'+detH;
     var cascH='';try{var mm=compute(data,Date.parse(c.periodStart)||0,Date.parse(c.cutoffAt)||Date.now());
       // Concepto con el carro (marca, línea, modelo) y el detalle del gasto.
@@ -21436,10 +21435,22 @@ window.jcpExtractMov=function(){
       // Compras: un solo renglón por soporte, aunque se haya pagado con varias cuentas.
       var mergeRows=function(rows){var out=[],by={};rows.forEach(function(r){var k=r.receipt;if(!k){out.push(r);return;}var g=by[k];if(!g){g=by[k]={ts:r.ts,concept:r.concept,receipt:r.receipt,line:r.line,in:0,out:0,accs:[]};out.push(g);}g.in+=n(r.in);g.out+=n(r.out);var an=accName(r.account);if(g.accs.indexOf(an)<0)g.accs.push(an);});
         out.forEach(function(g){if(g.accs){g.accLabel=g.accs.join(' + ');}});return out;};
-      cascH=mm.lines.filter(function(l){return list(l.rows).length;}).map(function(l0){var l=(l0.id==='compras'||l0.id==='ventas')?Object.assign({},l0,{rows:mergeRows(l0.rows)}):l0;var ti=0,to=0;l.rows.forEach(function(r){ti+=n(r.in);to+=n(r.out);});
-        return '<h3>'+esc(String(l.label).toUpperCase())+' <span style="font-weight:400;color:#777">· '+l.rows.length+(l.rows.length===1?' movimiento':' movimientos')+'</span></h3><table class="dt"><tr><td><b>FECHA</b></td><td><b>CONCEPTO</b></td><td><b>SOPORTE</b></td><td><b>CUENTA</b></td><td class="r"><b>ENTRADA</b></td><td class="r"><b>SALIDA</b></td></tr>'
-          +l.rows.map(function(r){return '<tr><td>'+esc(new Date(r.ts).toLocaleDateString('es-CO'))+'</td><td>'+esc(String(richConcept(r,l.id)||'').toUpperCase())+'</td><td style="white-space:nowrap">'+esc(r.receipt||'')+'</td><td>'+esc(r.accLabel||accName(r.account))+'</td><td class="r">'+(n(r.in)?money(r.in):'')+'</td><td class="r">'+(n(r.out)?money(r.out):'')+'</td></tr>';}).join('')
-          +'<tr class="t"><td colspan="4">TOTAL '+esc(String(l.label).toUpperCase())+'</td><td class="r">'+(ti?money(ti):'')+'</td><td class="r">'+(to?money(to):'')+'</td></tr>'
+      var sdBy={};list(sd).forEach(function(x){if(x.doc)sdBy[x.doc]=x;});
+      var addCredit=function(l){if(l.id!=='ventas')return l;var seen={};l.rows.forEach(function(r){var x=sdBy[r.receipt];if(x){seen[r.receipt]=1;if(n(x.fiado)>0)r.credit=n(x.fiado);}});
+        list(sd).forEach(function(x){if(x.doc&&!seen[x.doc]&&n(x.fiado)>0)l.rows.push({ts:x.t,concept:(x.tipo==='VENTA'?'VENTA — ':'PERMUTA — ')+x.veh,receipt:x.doc,in:0,out:0,accs:[],accLabel:'',credit:n(x.fiado),onlyCredit:true});});
+        l.rows.sort(function(a,b){return n(a.ts)-n(b.ts);});return l;};
+      if(!list(mm.lines).some(function(l){return l.id==='ventas'&&list(l.rows).length;})&&list(sd).some(function(x){return n(x.fiado)>0;})){mm.lines=list(mm.lines).map(function(l){return l.id==='ventas'?Object.assign({},l,{rows:[]}):l;});}
+      cascH=mm.lines.filter(function(l){return list(l.rows).length||(l.id==='ventas'&&list(sd).some(function(x){return n(x.fiado)>0;}));}).map(function(l0){var l=(l0.id==='compras'||l0.id==='ventas')?Object.assign({},l0,{rows:mergeRows(list(l0.rows))}):l0;l=addCredit(l);var ti=0,to=0,tc=0,nc=0;l.rows.forEach(function(r){ti+=n(r.in);to+=n(r.out);if(r.credit){tc+=r.credit;nc++;}});
+        if(l.id==='ventas'){var tp=0,tcr=0,tco=0,nvv=0,npp=0;
+          var rowsV=l.rows.map(function(r){var x=sdBy[r.receipt]||null,cob=n(r.in)-n(r.out),cr=n(r.credit),pr=x?n(x.price):cob+cr;if(x&&x.tipo!=='VENTA')npp++;else nvv++;tp+=pr;tcr+=cr;tco+=cob;
+            var veh=x?x.veh:String(richConcept(r,l.id)||'').toUpperCase(),sm=esc(new Date(r.ts).toLocaleDateString('es-CO'))+' · '+esc((x&&x.tipo!=='VENTA')?'PERMUTA ':'VENTA ')+esc(r.receipt||'')+(x&&x.cli?' · '+esc(x.cli):'');
+            return '<tr><td><b>'+esc(veh)+'</b><br><small style="color:#777">'+sm+'</small></td><td>'+esc(r.onlyCredit?'CRÉDITO':(r.accLabel||accName(r.account)))+'</td><td class="r">'+money(pr)+((x&&x.tipo!=='VENTA')?'<br><small style="color:#777">diferencia</small>':'')+'</td><td class="r">'+(cr?money(cr):'')+'</td><td class="r"><b>'+(cob?money(cob):'')+'</b></td></tr>';}).join('');
+          return '<h3>VENTAS Y PERMUTAS (LO COBRADO) <span style="font-weight:400;color:#777">· '+nvv+(nvv===1?' venta':' ventas')+(npp?' y '+npp+(npp===1?' permuta':' permutas'):'')+'</span></h3><table class="dt"><tr><td><b>VEHÍCULO</b></td><td><b>FORMA DE PAGO</b></td><td class="r"><b>PRECIO</b></td><td class="r"><b>CRÉDITO</b></td><td class="r"><b>COBRADO</b></td></tr>'
+            +rowsV+'<tr class="t"><td colspan="2">TOTAL VENTAS Y PERMUTAS (LO COBRADO)</td><td class="r">'+money(tp)+'</td><td class="r">'+(tcr?money(tcr):'')+'</td><td class="r">'+money(tco)+'</td></tr></table>'
+            +'<div style="font-size:10px;color:#777;margin-top:4px">Cobrado es lo que entró a la caja (suma en la cascada). El crédito pasa a cuentas por cobrar.</div>'+salesH;}
+        return '<h3>'+esc(String(l.label).toUpperCase())+' <span style="font-weight:400;color:#777">· '+l.rows.length+(l.rows.length===1?' movimiento':' movimientos')+'</span></h3><table class="dt"><tr><td><b>FECHA</b></td><td><b>CONCEPTO</b></td><td><b>SOPORTE</b></td><td><b>CUENTA</b></td>'+(l.id==='ventas'?'<td class="r"><b>CRÉDITO</b></td>':'')+'<td class="r"><b>ENTRADA</b></td>'+(l.id==='ventas'&&!to?'':'<td class="r"><b>SALIDA</b></td>')+'</tr>'
+          +l.rows.map(function(r){return '<tr><td>'+esc(new Date(r.ts).toLocaleDateString('es-CO'))+'</td><td>'+esc(String(richConcept(r,l.id)||'').toUpperCase())+'</td><td style="white-space:nowrap">'+esc(r.receipt||'')+'</td><td>'+esc(r.onlyCredit?'':(r.accLabel||accName(r.account)))+'</td>'+(l.id==='ventas'?'<td class="r">'+(r.credit?money(r.credit):'')+'</td>':'')+'<td class="r">'+(n(r.in)?money(r.in):'')+'</td>'+(l.id==='ventas'&&!to?'':'<td class="r">'+(n(r.out)?money(r.out):'')+'</td>')+'</tr>';}).join('')
+          +'<tr class="t"><td colspan="4">TOTAL '+esc(String(l.label).toUpperCase())+'</td>'+(l.id==='ventas'?'<td class="r">'+(tc?money(tc):'')+'</td>':'')+'<td class="r">'+(ti?money(ti):'')+'</td>'+(l.id==='ventas'&&!to?'':'<td class="r">'+(to?money(to):'')+'</td>')+'</tr>'
           +(l.id==='gastos_operacionales'?(function(){var pj=0,cnt=0;l.rows.forEach(function(r){if(/GASTOS PERSONALES JEISSON/i.test(String(r.concept||''))){pj+=n(r.out)-n(r.in);cnt++;}});return '<tr class="t"><td colspan="4">↳ DE ESTOS, GASTOS PERSONALES JEISSON PEÑA ('+cnt+')</td><td class="r"></td><td class="r">'+money(pj)+'</td></tr>';})():'')
           +'</table>'+(l.id==='ventas'?salesH:'');}).join('');
       if(cascH)cascH='<div class="brk"></div><div><h1 style="font-size:16px;margin-top:6px">DETALLE DE LA CASCADA</h1><h2>Cada entrada y salida de plata del período, renglón por renglón. Los totales cuadran con la cascada de la primera hoja.</h2></div>'+cascH;
@@ -22229,7 +22240,7 @@ function jcpParseLicencia(raw){
   function permVals(c){var v1=+c.val1||0,d=+c.diff||0,v2=c.dir==='receive'?v1-d:(c.dir==='pay'?v1+d:v1);return {v1:v1,v2:Math.max(0,v2),d:d,payer:c.dir==='receive'?'PERMUTANTE 2':(c.dir==='pay'?'PERMUTANTE 1':'')};}
   // Copia del contrato: al generarlo se toma una imagen de cada hoja (con las fotos) y se guarda como un solo documento.
   // Las fotos sueltas de cédulas y tarjeta NO se guardan.
-  var H2C=new URL('jcp-print.js?v=2026.11.08.247',location.href).href;
+  var H2C=new URL('jcp-print.js?v=2026.11.08.251',location.href).href;
   function ctToast(t,ok){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:100005;max-width:92%;padding:12px 16px;border-radius:12px;font:900 13px Arial,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);background:'+(ok?'#1f7a45':'#9b1c1c')+';color:#fff';document.body.appendChild(d);setTimeout(function(){d.remove();},ok?3500:7000);}catch(e){}}
   var CT_STORING={};
   function ctStorePages(num,out){if(!out||!out.length)return false;if(CT_STORING[num])return true;CT_STORING[num]=true;setTimeout(function(){delete CT_STORING[num];},600000);var sz=out.reduce(function(a,x){return a+String(x).length;},0);jcpCtLog(num+': '+out.length+' HOJAS CAPTURADAS ('+Math.round(sz/1024)+' KB). GUARDANDO…');var tries=0;jcpPersistLater(function(){tries++;var ct=ctFindSaved(num);if(!ct){if(tries%5===1)jcpCtLog(num+': EL CONTRATO TODAVÍA NO ESTÁ GUARDADO, ESPERANDO…');return false;}delete CT_STORING[num];if(ct.pages&&ct.pages.length)return;ct.pages=out;ct.pagesAt=new Date().toISOString();setTimeout(function(){var c2=ctFindSaved(num);jcpCtLog(num+': '+((c2&&c2.pages&&c2.pages.length)?'✅ COPIA GUARDADA':'⚠️ NO QUEDÓ GUARDADA'));},50);},'LA COPIA DEL CONTRATO');return true;}
@@ -22985,7 +22996,7 @@ function jcpParseLicencia(raw){
     }
     if(window.__ctHtmlOnly){window.__ctHtmlOut=html;return;}
     var _cap=false;  // ya no se toma pantallazo: el contrato queda guardado como documento (datos + fotos)
-    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.247');}catch(_e){}}
+    if(!c.draft&&!window.__ctReprint){try{jcpCtLog((c.numero||'SIN NÚMERO')+': GENERANDO CONTRATO · '+(c.kind||'')+' · documento guardado · v2026.11.08.251');}catch(_e){}}
     if(_cap){try{ctJobPut(c.numero,html);}catch(_e){}setTimeout(ctImportSnaps,25000);setTimeout(ctImportSnaps,45000);}
     if(typeof window.openSupportDocument==='function'){window.__jcpSnapFor=_cap?c.numero:'';if(_cap)jcpCtLog(c.numero+': VENTANA DEL CONTRATO ABIERTA, TOMANDO COPIA ALLÁ');try{window.openSupportDocument(html,'CONTRATO_'+(c.numero||V.placa||''),'Contrato '+(c.numero||''),w);}finally{window.__jcpSnapFor='';}return;}
     if(_cap)ctCapturePages(html,c.numero);
@@ -22998,7 +23009,7 @@ function jcpParseLicencia(raw){
 window.jcpCtLog=function(msg){try{var k='jcp_ctcap_log',a=JSON.parse(localStorage.getItem(k)||'[]');var t=new Date();a.unshift(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2)+' '+String(msg).slice(0,160));localStorage.setItem(k,JSON.stringify(a.slice(0,40)));}catch(e){}try{console.log('[contrato]',msg);}catch(e){}};
 window.jcpCtLogGet=function(n){try{return JSON.parse(localStorage.getItem('jcp_ctcap_log')||'[]').slice(0,n||8);}catch(e){return [];}};
 window.jcpPrintLib=function(){
-  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.247',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
+  if(!window.__jcpPrintLibP){window.__jcpPrintLibP=fetch(new URL('jcp-print.js?v=2026.11.08.251',location.href).href).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(t.indexOf('html2canvas')<0)throw new Error('ARCHIVO jcp-print.js INVÁLIDO');return t;}).catch(function(e){window.__jcpPrintLibP=null;try{jcpCtLog('NO CARGÓ jcp-print.js: '+(e&&e.message||e));}catch(_e){}throw e;});}
   return window.__jcpPrintLibP;
 };
 window.jcpInjectPrintLib=function(win){
@@ -23234,7 +23245,7 @@ window.jcpPersistLater=function(fn,label,tries){
   if(window.jcpCloudBootstrapReady===true)start();else window.addEventListener('jcp-cloud-bootstrap-ready',start,{once:true});
 })();
 </script>
-<script src="./app-update.js?v=2026.11.08.247"></script>
+<script src="./app-update.js?v=2026.11.08.251"></script>
 <script>
 /* JCP: resaltar casillas obligatorias (rojo vacío / verde lleno) en Facturar venta y Permuta */
 (function(){
