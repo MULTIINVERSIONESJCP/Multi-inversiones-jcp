@@ -1,7 +1,7 @@
 (()=>{
   'use strict';
 
-  const APP_VERSION='2026.11.08.238';
+  const APP_VERSION='2026.11.08.239';
   const CHECK_EVERY_MS=10*60*1000;
   let registrationRef=null;
   let banner=null;
